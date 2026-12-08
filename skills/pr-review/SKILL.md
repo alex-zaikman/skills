@@ -1,7 +1,7 @@
 ---
 name: pr-review
 description: Run a fixed-criteria, six-angle review of an open pull request only when a user explicitly asks for it; never on the agent's own initiative. Verify findings and existing feedback, publish one review, and optionally simplify and fix root causes with --fix for up to --cycles N rounds. Use address-review for supplied feedback alone.
-compatibility: Requires git and the GitHub CLI (gh). Uses the address-review skill, and the code-conventions and test-conventions skills as review criteria.
+compatibility: Requires git and the GitHub CLI (gh) for pull requests. Linked and follow-up issues use GitHub Issues, another tracker the user names, or local Markdown files. Uses the address-review skill, and the code-conventions and test-conventions skills as review criteria.
 ---
 
 # PR Review

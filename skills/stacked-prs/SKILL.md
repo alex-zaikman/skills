@@ -144,9 +144,9 @@ Re-check each of these in the docs before relying on it.
 
 ## Conventions
 
-- **Branch names for issue work** include the GitHub issue number. Create the
-  branch with `gh issue develop <number>` so it is linked to the issue, then
-  adopt it into the stack per the docs.
+- **Branch names for issue work** include the issue number or key. For a
+  GitHub issue, create the branch with `gh issue develop <number>` so it is
+  linked to the issue, then adopt it into the stack per the docs.
 - **Mid-stack review comments**: fix on the branch that owns the commit, then
   use the documented cascade rebase so branches above it stay consistent.
 - **Merge tooling**: any bot, script, or ChatOps merge must use the merge API the

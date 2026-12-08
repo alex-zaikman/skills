@@ -19,10 +19,8 @@ Before spawning anyone, establish what the PR is supposed to do:
 
 1. Read the PR title and description (`gh pr view <n> --json title,body`) and
    the diff; note if the description looks stale.
-2. Find the linked GitHub issue: the PR's closing references
-   (`gh pr view <n> --json closingIssuesReferences`), or an issue number or URL
-   in the branch name, title, or body. Read it with `gh issue view`, plus any
-   plan document it links (the most precise statement of scope). None findable
+2. Find and read the linked issue per [issue-tracker.md](issue-tracker.md),
+   plus any plan it links (the most precise statement of scope). None findable
    → say so in the report and use the PR description + diff.
 3. Write one or two sentences of intended scope. Mismatches (stale
    description, diff not addressing the issue, diff doing more) go in the

@@ -1,7 +1,7 @@
 ---
 name: address-review
 description: Handle supplied code-review feedback, pasted findings, or a PR review link. Verify each claim, reject unsupported findings, fix confirmed in-scope root causes, and answer the review threads. Use for "address this review" or "assess and fix these findings"; use pr-review to review code from scratch.
-compatibility: Requires git and the GitHub CLI (gh). Uses the code-conventions and test-conventions skills as the project rules it checks findings against.
+compatibility: Requires git and the GitHub CLI (gh) for pull requests. Linked and follow-up issues use GitHub Issues, another tracker the user names, or local Markdown files. Uses the code-conventions and test-conventions skills as the project rules it checks findings against.
 ---
 
 # Address a Review
@@ -31,9 +31,9 @@ right!").
    reviewer's suggested fix, if any. The suggestion is a hint, not the plan.
 4. Identify the code under review (the current diff, a branch, a PR, specific
    files). If that is ambiguous, ask before proceeding.
-5. Read the linked GitHub issue (the PR's closing references, or an issue
-   number in the branch name, PR title, or PR description) with its acceptance
-   criteria and any plan document it links. Read the PR title and description
+5. Read the linked issue, found per
+   [issue-tracker.md](references/issue-tracker.md), with its acceptance
+   criteria and any plan it links. Read the PR title and description
    and `git diff <base>...HEAD --stat` against the PR's base branch. The issue
    says what the task is meant to do; the PR description says what this PR
    claims to do.
@@ -164,7 +164,7 @@ Never expand the task's scope or drop a real finding without saying so.
 
 Ask once, covering every out-of-scope finding not already authorized. Give
 each one line (the defect, its failure scenario, why it is out of scope) and
-three options: open a follow-up GitHub issue (recommended unless the fix is
+three options: open a follow-up issue (recommended unless the fix is
 trivial), fix now and accept the PR growth, or drop. A dropped finding keeps
 its reason for the reply and the report.
 
@@ -172,8 +172,8 @@ For each issue chosen, do the Phase 4 root-cause thinking first: an issue that
 only restates the reviewer's wording has no value. Then **draft, confirm,
 create**. The draft carries the failure scenario, `file:line`, the fix you
 would have written, why it was out of scope, and a link to the branch or PR,
-with proposed labels. On the user's OK, file it with `gh issue create` and
-report the URL.
+with proposed labels. On the user's OK, file it per
+[issue-tracker.md](references/issue-tracker.md) and report its URL or path.
 
 The follow-up's issue number belongs in the report, the PR description (Phase
 6 adds it), and the Phase 6 reply, never in a code comment or `TODO`.
