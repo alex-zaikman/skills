@@ -21,7 +21,16 @@ skills/
 
 | Skill | Use it for |
 |---|---|
+| [code-conventions](skills/code-conventions/SKILL.md) | Coding conventions, with flavors for Python, TypeScript, and Rust |
+| [test-conventions](skills/test-conventions/SKILL.md) | Test conventions and coverage assessment, with flavors for pytest, Vitest, and Rust |
 | [stacked-prs](skills/stacked-prs/SKILL.md) | GitHub's native stacked pull requests with the `gh stack` CLI |
+
+A skill with language flavors keeps its shared rules in `SKILL.md` and one file
+per language in `references/`. The agent reads only the flavor for the language
+it is working in.
+
+`.claude/skills` is a symlink to `skills/`, so the skills are active when this
+repository itself is open in Claude Code.
 
 ## Use in a project
 
