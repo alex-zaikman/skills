@@ -1,7 +1,7 @@
 ---
 name: address-review
 description: Handle supplied code-review feedback, pasted findings, or a PR review link. Verify each claim, reject unsupported findings, fix confirmed in-scope root causes, and answer the review threads. Use for "address this review" or "assess and fix these findings"; use pr-review to review code from scratch.
-compatibility: Requires git and the GitHub CLI (gh) for pull requests. Linked and follow-up issues use GitHub Issues, another tracker the user names, or local Markdown files. Uses the code-conventions and test-conventions skills as the project rules it checks findings against.
+compatibility: Requires git and the GitHub CLI (gh) for pull requests. Linked and follow-up issues use GitHub Issues, another tracker the user names, or local Markdown files. Uses the code-conventions and test-conventions skills as the project rules it checks findings against, and the code-cleanup skill on its fixes when it is installed.
 ---
 
 # Address a Review
@@ -208,7 +208,12 @@ without asking.
 1. Implement the planned fixes, root cause first.
 2. For each CONFIRMED or PARTIALLY RIGHT bug, add the regression test: it
    fails on the old code and passes on the new.
-3. Choose local checks from the repository's own validation instructions,
+3. Clean up the fixes. Run the `code-cleanup` skill as its caller, on the fix
+   diff only: the lines these fixes changed, not the rest of the PR. If that
+   skill is unavailable, re-read the fix diff yourself for leftovers and
+   missed reuse. The pass must not change behavior or widen the diff; step 4's
+   checks validate it.
+4. Choose local checks from the repository's own validation instructions,
    by the behavior and code the fix can affect:
    - A localized fix: its proof or regression test, and the tests for the
      changed behavior in each affected test module or package. A caller's
@@ -230,11 +235,11 @@ without asking.
    do not waive it. Prose-only edits need no unit suite. Executable helpers
    are code and need behavioral checks. Run checks quietly, and report each as
    passed, failed, blocked, or not run.
-4. Re-check each fixed finding against its original failure scenario. If the
+5. Re-check each fixed finding against its original failure scenario. If the
    fixes materially change the design, scope, or tested behavior, check the PR
    again against the repository's own rules for marking a PR ready before any
    authorized draft-to-ready transition.
-5. For a PR review, commit the fixes on the PR branch following the
+6. For a PR review, commit the fixes on the PR branch following the
    repository's commit message rules, then push. A worker returns its verified
    diff and proposed replies for the coordinator to commit and publish. Every
    "fixed" reply cites the published commit that holds the fix, so if a check

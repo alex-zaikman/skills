@@ -1,6 +1,6 @@
 # TypeScript flavor
 
-Read with the shared rules in [SKILL.md](../SKILL.md).
+Read with the [core conventions](core-conventions.md).
 
 ## Types and API design
 

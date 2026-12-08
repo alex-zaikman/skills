@@ -1,7 +1,7 @@
 ---
 name: pr-review
 description: Run a fixed-criteria, six-angle review of an open pull request only when a user explicitly asks for it; never on the agent's own initiative. Verify findings and existing feedback, publish one review, and optionally simplify and fix root causes with --fix for up to --cycles N rounds. Use address-review for supplied feedback alone.
-compatibility: Requires git and the GitHub CLI (gh) for pull requests. Linked and follow-up issues use GitHub Issues, another tracker the user names, or local Markdown files. Uses the address-review skill, and the code-conventions and test-conventions skills as review criteria.
+compatibility: Requires git and the GitHub CLI (gh) for pull requests. Linked and follow-up issues use GitHub Issues, another tracker the user names, or local Markdown files. Uses the address-review skill, the code-conventions and test-conventions skills as review criteria, and with --fix the code-cleanup skill when it is installed.
 ---
 
 # PR Review
@@ -97,10 +97,11 @@ close-out); say so up front.
 
 ## Simplify (`--fix` only)
 
-Once, before cycle 1, run the `simplify` skill on the PR diff against its base
-(or the path), passing the scope statement. If that skill is unavailable, do a
-local pass for reuse, clarity, and appropriate layering without changing
-behavior.
+Once, before cycle 1, run the `code-cleanup` skill on the PR diff against its
+base (or the path), passing the scope statement. If that skill is unavailable,
+do a local pass for leftovers, reuse, clarity, and appropriate layering
+without changing behavior. This skill is the caller and owns the validation
+below. The rest of this skill calls this pass `simplify`.
 
 1. Choose the applicable checks from the repository's own validation
    instructions and the focused validation guidance in `address-review` Phase
@@ -193,7 +194,8 @@ and either no `--fix` or no findings. Under `--fix` that cycle is converged.
      verdict-only mode: no code changes, and unfixed CONFIRMED and PARTIALLY
      RIGHT threads stay open as the record. The report lists them.
 4. **Fix (its Phases 4–5).** Root-cause plans (items that share a root cause
-   share one fix), implementation, and the applicable validation checks. Scope
+   share one fix), implementation, a simplify pass over the fix diff, and the
+   applicable validation checks. Scope
    each fix round's checks to what that round affects; a new cycle is not a
    reason to rerun a broad suite. A failing-test proof must turn green. A
    repro must stop reproducing and gets a regression test when feasible. Its
