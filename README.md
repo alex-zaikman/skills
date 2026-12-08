@@ -29,8 +29,9 @@ A skill with language flavors keeps its shared rules in `SKILL.md` and one file
 per language in `references/`. The agent reads only the flavor for the language
 it is working in.
 
-`.claude/skills` is a symlink to `skills/`, so the skills are active when this
-repository itself is open in Claude Code.
+`.claude/skills` and `.agents/skills` are relative symlinks to `skills/`, so a
+checkout of this repository has the skills active in Claude Code and in Codex
+without any setup.
 
 ## Use in a project
 
