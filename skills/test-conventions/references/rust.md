@@ -37,6 +37,9 @@ not prove that a binding converts values correctly.
 
 Include a crate's README in its crate documentation so `cargo test --doc` runs
 every fenced Rust block. Opt a block out only with rustdoc's own markers,
-`` ```rust,ignore `` or `` ```rust,no_run ``. To keep setup out of the rendered
-example, prefix the line with `# `: rustdoc hides it while still compiling and
-running it.
+`` ```rust,ignore `` or `` ```rust,no_run ``.
+
+To keep setup out of a rendered example, prefix the line with `# `: rustdoc
+hides it while still compiling and running it. Use that only in rustdoc
+comments. A README is also read on its repository and registry pages, which
+show those lines literally, so keep setup visible there.

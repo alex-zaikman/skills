@@ -53,8 +53,10 @@ or `if os.name == "nt": return` is several tests in one; split them.
 - Do not use autouse fixtures to replace product clients or bypass startup
   validation.
 - Double HTTP at the transport with `pytest-httpx` (`httpx_mock`) or
-  `httpx.MockTransport`. Its defaults fail the test on an unexpected request
-  and on a registered response that was never requested; keep them.
+  `httpx.MockTransport`. `pytest-httpx` by default fails the test on an
+  unexpected request and on a registered response that was never requested;
+  keep those defaults. A `MockTransport` handler has no such checks, so make
+  it fail on both itself.
 - Put a package's in-memory fakes and peers in its `kit.py`.
 
 ## Isolation

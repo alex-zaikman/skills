@@ -31,7 +31,8 @@ it is working in.
 
 `.claude/skills` and `.agents/skills` are relative symlinks to `skills/`, so a
 checkout of this repository has the skills active in Claude Code and in Codex
-without any setup.
+without any setup. On Windows, the checkout needs Git symlink support
+(`core.symlinks`) turned on.
 
 ## Use in a project
 
