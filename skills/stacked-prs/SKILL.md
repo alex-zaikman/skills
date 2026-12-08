@@ -6,7 +6,9 @@ description: Use GitHub's native stacked pull requests (`gh stack` CLI), checkin
 # Stacked PRs
 
 Read [workflow-runtime.md](references/workflow-runtime.md) for available tools and
-authorization. Use the current runtime's web access for the docs below.
+authorization. Use the current runtime's web access for the docs below. Without web access,
+say so, use `gh stack <command> --help` for syntax, and ask before any action
+that publishes.
 
 GitHub's stacked PRs are generally available, but each `gh stack` release still
 changes commands, limits, and API behavior. The docs below are the single source
@@ -140,7 +142,7 @@ Re-check each of these in the docs before relying on it.
   rules and runs the trunk's CI, not only the bottom one. See the CI page before
   adding layers to an expensive pipeline.
 
-## Repo conventions
+## Conventions
 
 - **Branch names for issue work** include the GitHub issue number. Create the
   branch with `gh issue develop <number>` so it is linked to the issue, then

@@ -22,7 +22,7 @@ assertions, or an async runtime.
 Use `proptest` when generated sequences add meaningful coverage beyond readable
 focused regressions. Do not require a state-machine framework for every type.
 
-For tooling that really starts a process or uses I/O, use observable readiness,
+For tooling that starts a real process or uses I/O, use observable readiness,
 owned temporary paths, and confirmed cleanup. Isolate build and install
 outputs.
 

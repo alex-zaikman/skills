@@ -45,9 +45,10 @@ or `if os.name == "nt": return` is several tests in one; split them.
 
 - `monkeypatch.setattr` is patching and follows the shared rule on patching.
   `monkeypatch.setenv` and `delenv` for configuration are fine.
-- A constructor seam (`create_process=`) or a public instance timeout of `0`
-  is the test hook. `unittest.mock.patch` of `asyncio.create_subprocess_exec`,
-  a private method, or a private timeout constant is not.
+- A constructor seam (such as `create_process=`) or a public instance timeout
+  of `0` is the test hook. `unittest.mock.patch` of
+  `asyncio.create_subprocess_exec`, a private method, or a private timeout
+  constant is not.
 - `AsyncMock` is a double at an external boundary (a client the function
   *takes*), not a stand-in for the unit under test.
 - Do not use autouse fixtures to replace product clients or bypass startup
@@ -57,7 +58,7 @@ or `if os.name == "nt": return` is several tests in one; split them.
   unexpected request and on a registered response that was never requested;
   keep those defaults. A `MockTransport` handler has no such checks, so make
   it fail on both itself.
-- Put a package's in-memory fakes and peers in its `kit.py`.
+- Put a package's in-memory fakes and peers in its helper module.
 
 ## Isolation
 
@@ -71,9 +72,9 @@ pass under both.
 
 ## Time
 
-The controlled clock is `looptime` (`@pytest.mark.looptime`, or a module-level
-`pytestmark`), which runs the event loop on virtual time. Run a test under it
-when the code under test owns timers.
+For asyncio, the controlled clock is a virtual-time event loop such as
+`looptime` (`@pytest.mark.looptime`, or a module-level `pytestmark`). Run a
+test under it when the code under test owns timers.
 
 - Never use `time.sleep`, or `asyncio.sleep` of a grace period, as proof.
 - `async with asyncio.timeout(N)` around a test is a hung-test guard only.
@@ -92,7 +93,7 @@ only for a boundary that cannot run on that system.
 Never derive repository-anchored paths with per-file
 `Path(__file__).parents[N]` arithmetic. Define the anchors once in
 `tests/paths.py` (for example `REPO_ROOT`, `SRC_ROOT`) and import them. Only
-genuinely package-relative paths, such as a fixture file next to its test, stay
+package-relative paths, such as a fixture file next to its test, stay
 relative to their own `__file__`.
 
 ## Stateful components

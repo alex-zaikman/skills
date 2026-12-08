@@ -101,8 +101,8 @@ the task or launch unrelated suites.
 
 Tests must be declarative and intent-revealing, not a transcript of the
 implementation. Assert on a readable projection of the observable outcome, the
-thing the test is actually about, never on raw internals or on a side effect
-that merely implies the real answer.
+thing the test is about, never on raw internals or on a side effect
+that only implies the real answer.
 
 - Compare a readable projection, such as a list of named steps, with the
   expected list, rather than a hand-rolled loop that pulls one field out of
@@ -129,7 +129,7 @@ beside a claim about something else, a tautology, or "nothing else happened"
 next to the real claim. If the assertion would still pass after inverting the
 behavior on an axis the test does not claim, it is noise, not coverage.
 
-Test what really matters: behavior that can break. Do not write tests that
+Test behavior that can break. Do not write tests that
 restate definitions, such as asserting that defaults equal themselves or
 echoing a constant, or that otherwise cannot fail for a real reason.
 
@@ -243,7 +243,7 @@ as intervals, retries, and heartbeats, so those timers and the suite's waits
 never cost wall time. That is the environment, not the proof.
 
 **Deliberately advancing the clock belongs only in tests whose claim is
-specifically "this deadline expires."** Do not advance time merely to make work
+specifically "this deadline expires."** Do not advance time only to make work
 run, establish ordering, or prove cleanup. In a deadline-expiry test, establish
 the relevant wait before advancing the clock. Never use a sleep, elapsed wall
 time, a grace-period delay, or "it finished within a duration" as proof. A fake

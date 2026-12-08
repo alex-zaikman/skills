@@ -35,7 +35,7 @@ Test code also follows the `test-conventions` skill.
   and in the consumer that reads it fails silently on a typo. This includes
   tests: a status, label, or error message typed in a fake and again in an
   assertion is two copies.
-- Keep genuinely distinct vocabularies separate. Do not merge two sets that
+- Keep distinct vocabularies separate. Do not merge two sets that
   only happen to share some values today.
 - Before writing new logic, search the codebase for an existing helper that
   does or almost does it. Extending it beats a parallel implementation.

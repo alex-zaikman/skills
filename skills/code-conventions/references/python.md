@@ -12,20 +12,17 @@ Read with the shared rules in [SKILL.md](../SKILL.md).
 - Prefer comprehensions over loops built around `continue`.
 - No `nonlocal`. Flat methods with real parameters beat nested closures.
 - Use async/await everywhere in an async codebase.
-- Use Pydantic v2 for data models, and `model_dump()` not `dict()`.
+- Where the project models data with Pydantic, use v2: `model_dump()`, not
+  `dict()`.
 
 ## Imports and modules
 
 - **Imports go at the top of the file, as full absolute paths
-  (`from package.x.y import Z`), never inside a function body.** This gets
-  missed constantly; check it explicitly before finishing any edit that touches
-  an import. The one legitimate exception is a module gated behind an optional
-  extra that is not installed in every environment: importing it at module
-  level would break test *collection* wherever that extra is missing. Even
-  then, the deferred import belongs only at the specific call site that needs
-  it, and only because collection-time safety genuinely requires it, never as a
-  default habit. A module with no such dependency imports at the top, full
-  stop.
+  (`from package.x.y import Z`), never inside a function body.** Check this
+  before finishing any edit that touches an import. The one exception is a
+  module behind an optional extra that is not installed in every environment:
+  importing it at module level would break test *collection* where the extra
+  is missing. Defer that import only at the call site that needs it.
 - Import symbols directly from the module that owns them. When splitting a
   module, update its callers instead of keeping a compatibility facade or
   forwarding aliases. Do not preserve obsolete import paths. Re-exports belong
@@ -46,9 +43,10 @@ Read with the shared rules in [SKILL.md](../SKILL.md).
 
 ## Configuration
 
-Never read configuration with `os.environ` or `os.getenv`. Define a
-`pydantic-settings` `BaseSettings` class whose field names equal the
-environment variable names, and read its fields. Configure it with
+Read configuration through one typed settings object, never through scattered
+`os.environ` or `os.getenv` calls. With `pydantic-settings`, define a
+`BaseSettings` class whose field names equal the environment variable names,
+and read its fields. Configure it with
 `SettingsConfigDict(extra="ignore", case_sensitive=False, env_ignore_empty=True)`.
 The last option makes a set-but-empty variable such as `CI=` fall back to the
 field default instead of raising a bool or int `ValidationError`.
