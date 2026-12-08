@@ -9,6 +9,11 @@ format, so they work in Claude Code, Codex, and any other agent that supports
 it. They are written for any project: where a repository has its own rules,
 those rules win.
 
+## Where they come from
+
+I built these skills over my career, refining them from one company to the
+next. They grew with me, and I still improve them. I hope they help you too.
+
 ## The skills
 
 | Skill | What it does | When it is used |
