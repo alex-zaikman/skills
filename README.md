@@ -123,6 +123,22 @@ a skill are links to a shared copy:
 cp -RL skills/pr-review <your-project>/.claude/skills/
 ```
 
+## Update
+
+The installer records each installed skill, with the commit it came from, in
+`skills-lock.json` at the root of your project.
+
+```bash
+npx skills check              # see what changed here since you installed
+npx skills update             # update the skills you have
+npx skills update --discover  # also add skills that are new in this repository
+```
+
+Commit `skills-lock.json` with your project. On a fresh clone,
+`npx skills install` restores the skills it lists.
+
+Skills installed by hand have no lock file: copy the folder again to update.
+
 ## Use
 
 Once a skill is installed, the agent reads its description and loads it when a
