@@ -55,8 +55,10 @@ result: say so and edit nothing.
 
 Behavior is more than what the tests check. Passing tests are required and
 are not proof: a rewrite can pass them and still behave differently. For each
-edit, compare the old and the new code on every point below. If you cannot
-show they are equal, skip the edit.
+edit, compare the old and the new code on every point below: read both, and
+where reading does not settle it, run both on the same inputs from a scratch
+script kept out of the repository. If you cannot show they are equal, skip the
+edit.
 
 - **Results** for every input, including empty, missing, zero, and boundary
   values.
@@ -65,7 +67,7 @@ show they are equal, skip the edit.
 - **Effects and their order:** writes, calls to other systems, events, and
   output that something else reads.
 - **Checks:** every assertion, validation, and raised error stays as strong
-  as it was.
+  as it was. A check that looks redundant is reported, not removed.
 - **Evaluation:** short-circuiting, laziness, mutation versus copy, the order
   of results, concurrency, cancellation, and timing.
 - **Names others depend on:** public signatures and defaults, and names
@@ -83,10 +85,11 @@ The bullets add only what is specific to a cleanup pass.
   unused, search the whole repository for its name, including strings,
   configuration, templates, and tests, and check "Names others depend on".
 - Revert accidental edits: whitespace-only or formatting churn in lines the
-  change did not need to touch, and local or generated files added by
-  mistake.
-- A change that looks unrelated to the diff's purpose but deliberate is not
-  yours to remove. Report it.
+  change did not need to touch, and local or generated files the diff added
+  of a kind the repository does not otherwise track.
+- What looks unrelated or unneeded but deliberate is not yours to remove:
+  a change outside the diff's purpose, or a function only its own test
+  calls. Report it.
 
 ### Reuse (core: "One definition per concept")
 
@@ -153,9 +156,12 @@ result. That baseline separates failures that were already there from yours.
    edit. Do not introduce a dependency or a broad architectural migration.
    Skip any change whose safety cannot be established within this scope: if no
    test, type check, or compiler would notice the change breaking, apply it
-   only when it is mechanical, such as deleting an unused import.
+   only when it is mechanical, meaning old and new are equal by construction,
+   such as deleting an unused import or replacing a literal with a constant of
+   the same value.
 4. Re-read the final diff for duplication, clarity, scope creep, and preserved
-   behavior. Check that formatting did not change unrelated files.
+   behavior. Check that neither formatting nor the checks themselves changed
+   unrelated files.
 5. Run the repository's established format, lint, type-check, and test
    commands, plus a build when it is part of the normal verification. Use its
    package manager, lockfile, and supported toolchain; do not hard-code
@@ -188,8 +194,9 @@ owns validation:
 Keep it terse:
 
 - **Applied changes:** `file:line | angle | what changed | what it removes or
-  reuses`, with final line numbers. A reuse names the existing symbol and its
-  path. Say so directly if there were none.
+  reuses`, with final line numbers, or the path alone for a whole file. A
+  reuse names the existing symbol and its path. Say so directly if there were
+  none.
 - **Skipped findings:** a short list with one-line reasons, or `None`.
 - **Validation:** the commands run and each check's status (passed, failed,
   not run, or not applicable), with concise failure output and the reason for

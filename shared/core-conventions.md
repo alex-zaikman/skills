@@ -43,7 +43,8 @@ parts.
   a small helper) that every site references. A literal retyped in a producer
   and in the consumer that reads it fails silently on a typo. This includes
   tests: a status, label, or error message typed in a fake and again in an
-  assertion is two copies.
+  assertion is two copies. A new member of a vocabulary that already has a
+  definition is added there, not typed where it is used.
 - Before writing new logic, search the codebase for an existing helper that
   does or almost does it. Search by what the code does, not only by the name
   you would give it. Extending it beats a parallel implementation.
