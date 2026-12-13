@@ -16,8 +16,10 @@ project already has. With none, ask before adding one.
 
   Each needs the matching feature flag on the database crate. Use the time
   and decimal crates the project already depends on.
-- Wrap ids in newtypes when the project already does; do not pass bare `i64`
-  ids of different tables interchangeably.
+- Where the project wraps ids in newtypes, use them for new tables too. Where
+  it does not, keep `i64` and do not introduce them unasked.
+- SQLite auto-increments only an `INTEGER PRIMARY KEY`; `id BIGINT PRIMARY KEY`
+  there stores `NULL` ids. The Rust type stays `i64`.
 - A transaction that is dropped without a commit rolls back. Return errors
   with `?` and commit once, at the boundary.
 
@@ -33,6 +35,8 @@ project already has. With none, ask before adding one.
 - Migrations: `sqlx migrate add <name>` creates the file,
   `sqlx::migrate!()` embeds them, and `.run(&pool)` applies them. Never edit
   a migration that has been applied: SQLx rejects one whose content changed.
+  Keep the `build.rs` from `sqlx migrate build-script`, or a build after
+  adding only a `.sql` file embeds the old set.
 - Pool: `PgPoolOptions::new().max_connections(n).max_lifetime(..).idle_timeout(..).acquire_timeout(..)`.
   `test_before_acquire` is the liveness check and is on by default; leave it
   on.

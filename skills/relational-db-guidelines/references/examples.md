@@ -1,7 +1,8 @@
 # Examples
 
 Read with the shared rules in [SKILL.md](../SKILL.md). The SQL is PostgreSQL
-flavored; the shapes hold on every engine.
+flavored. The shapes hold on every engine; the syntax does not (SQLite, for
+one, spells the identity key `INTEGER PRIMARY KEY`).
 
 ## Modelling attributes
 
@@ -78,8 +79,7 @@ Right: continue from the last row of the previous page. The sort key ends in
 SELECT id, status, created_at
 FROM orders
 WHERE account_id = :account_id
-  AND (created_at < :last_created_at
-       OR (created_at = :last_created_at AND id < :last_id))
+  AND (created_at, id) < (:last_created_at, :last_id)
 ORDER BY created_at DESC, id DESC
 LIMIT :page_size;  -- capped by the server, e.g. at 100
 ```
@@ -87,9 +87,15 @@ LIMIT :page_size;  -- capped by the server, e.g. at 100
 - The first page omits the cursor predicate.
 - Return the last row's `(created_at, id)` to the client as an opaque cursor;
   the client sends it back unchanged.
-- Where the engine supports row-value comparison (PostgreSQL, MySQL, SQLite),
-  `(created_at, id) < (:last_created_at, :last_id)` says the same thing in one
-  predicate and is easier for the planner to turn into one index range.
+- Build the cursor from the stored value at full precision. A timestamp that
+  lost its microseconds in a JavaScript `Date` no longer equals the row it
+  came from, and rows are skipped. Carry it as a string, or declare the column
+  at the precision the client keeps.
+- The row-value comparison is what lets PostgreSQL and SQLite seek straight to
+  the cursor in the index. MySQL does not optimize it here, and SQL Server
+  does not support it; on those write the expanded form:
+  `created_at < :last_created_at OR (created_at = :last_created_at AND id < :last_id)`.
+  On PostgreSQL the expanded form is only a filter over the account's rows.
 - Keyset pagination gives next and previous, not "jump to page 400". If the
   product needs page numbers on a large table, that is a requirement to raise,
   not a reason to use deep `OFFSET` quietly.
@@ -112,6 +118,6 @@ CREATE INDEX ix_orders_account_id_created_at_id
 - This index also serves queries on `account_id` alone, so a separate index on
   the `account_id` foreign key is redundant. It does not serve a query on
   `created_at` alone.
-- Confirm with `EXPLAIN` on a realistic row count that the plan is an index
-  range scan with no separate sort step. A plan checked on an empty table
-  proves nothing.
+- Confirm with `EXPLAIN` on a realistic row count that the cursor columns are
+  part of the index condition, not a filter applied afterwards, and that there
+  is no separate sort step. A plan checked on an empty table proves nothing.

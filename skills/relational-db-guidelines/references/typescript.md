@@ -9,10 +9,13 @@ already has. With none, ask before adding one.
   `bigint` or string and money as a decimal type or string end to end; never
   pass either through `Number()` or `parseFloat()`. `JSON.stringify` throws on
   a `bigint`, so serialize ids as strings at the API boundary.
-- Generate UUIDv7 in the database or the ORM default, not with a hand-written
-  function.
-- Tagged templates (`sql`...``, `$queryRaw`...``) turn interpolated values
-  into bound parameters. Their `raw`/`unsafe` variants do not: never pass
+- UUIDv7 comes from Prisma's `@default(uuid(7))`, from a `uuidv7()` column
+  default on PostgreSQL 18 or later, or from a UUID library the project
+  already has (ask before adding one). Never from a hand-written function.
+- SQLite auto-increments only an `INTEGER PRIMARY KEY`; a `BIGINT` key there
+  gets no generated ids.
+- The `sql` and `$queryRaw` tagged templates turn interpolated values into
+  bound parameters. Their `raw`/`unsafe` variants do not: never pass
   request input to one.
 
 ## Prisma
@@ -29,7 +32,8 @@ already has. With none, ask before adding one.
 - Set `onDelete: Restrict` (or `Cascade`) on the `@relation`.
 - Avoid N+1 with `include` or a nested `select`; project with `select` rather
   than loading whole rows.
-- Paginate with `cursor` + `take` on a unique, ordered field, and cap `take`.
+- Paginate with `cursor` + `skip: 1` + `take`, ordered by a unique field, and
+  cap `take`. The cursor row is included unless it is skipped.
 - Bulk writes: `createMany`, `updateMany`, `deleteMany`.
 - Multi-statement writes: `prisma.$transaction(async (tx) => { ... })`, using
   `tx` for every query inside. No network calls inside it.
@@ -43,8 +47,9 @@ already has. With none, ask before adding one.
 
 - Schema changes: edit the schema file, run `drizzle-kit generate`, read the
   SQL it wrote, and apply with `drizzle-kit migrate`. `drizzle-kit push` applies
-  a diff with no reviewed migration file: keep it to a local database unless
-  push is already the project's deploy flow.
+  a diff with no reviewed migration file. Against anything but a local
+  database it is an ask-first step, even where push is the project's deploy
+  flow.
 - Types (PostgreSQL): `bigint({ mode: "bigint" }).primaryKey().generatedAlwaysAsIdentity()`;
   `timestamp({ withTimezone: true })`; `numeric({ precision, scale })`, which
   reads back as a string.
@@ -53,6 +58,8 @@ already has. With none, ask before adding one.
 - Load related rows with the relational query API
   (`db.query.<table>.findMany({ with: { ... } })`) or an explicit join, not a
   query per parent row.
+- Bulk insert: `db.insert(table).values([...])`. Paginate with the keyset
+  query in [examples.md](examples.md); Drizzle has no cursor helper.
 - `db.transaction(async (tx) => { ... })`; row lock with `.for("update")`.
 - The `sql` template binds its interpolated values. `sql.raw()` does not.
 
@@ -63,6 +70,8 @@ already has. With none, ask before adding one.
   generated from the database where the project already does so.
 - Migrations are written by hand with the schema builder and run through
   Kysely's `Migrator`.
+- Bulk insert: `insertInto(table).values([...])`. Paginate with the keyset
+  query in [examples.md](examples.md).
 - `db.transaction().execute(async (trx) => { ... })`; row lock with
   `.forUpdate()`; large reads with `.stream()`, which on PostgreSQL needs
   the `pg-cursor` constructor passed as `cursor` in the dialect config.
@@ -84,4 +93,6 @@ Drizzle and Kysely use the driver's pool. With node-postgres (`pg`):
 ## Tests
 
 Run database tests against the real engine, started by the project's existing
-container or test-database setup.
+container or test-database setup. Build its schema with the same migrations
+that deploy (`prisma migrate deploy`, `drizzle-kit migrate`, Kysely's
+`Migrator`), not with `push`.

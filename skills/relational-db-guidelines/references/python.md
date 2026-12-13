@@ -16,16 +16,25 @@ an older SQLAlchemy or uses another ORM, follow the project.
   | Need | Type |
   |---|---|
   | Primary key | `BigInteger` with `Identity()` |
-  | Public or client-generated id | `Uuid`, value from `uuid.uuid7()` (Python 3.14+) |
+  | Public or client-generated id | `Uuid`, value from `uuid.uuid7()` |
   | Timestamp | `DateTime(timezone=True)` |
   | Money | `Numeric(precision, scale)`, mapped to `Decimal` |
   | Enumerated value | `String(n)` plus a `CheckConstraint` |
 
+- `uuid.uuid7()` needs Python 3.14. Below that, use a UUIDv7 library the
+  project already has, or ask before adding one. Never hand-write the
+  generator.
+- `DateTime(timezone=True)` is honoured only by engines with a timezone-aware
+  type, such as PostgreSQL. SQLite and MySQL `DATETIME` drop the offset
+  without converting and return naive values: there, convert to UTC before
+  writing and re-attach UTC on read in one `TypeDecorator`.
+- SQLite stores `Numeric` as a float. Where SQLite holds money, use integer
+  minor units.
 - SQLite auto-increments only an `INTEGER PRIMARY KEY`. When the same models
   must also run on SQLite, declare the key as
   `BigInteger().with_variant(Integer, "sqlite")`.
-- Give time columns a `server_default=func.now()` so rows written outside the
-  ORM get a value too.
+- Give `created_at` a `server_default=func.now()` so rows written outside the
+  ORM get a value too. Event and business times get no default.
 - Set `ondelete="RESTRICT"` (or `"CASCADE"`) on the `ForeignKey` itself. An
   ORM `cascade=` setting does not create the database rule.
 
@@ -75,9 +84,11 @@ an older SQLAlchemy or uses another ORM, follow the project.
 - `env.py` points `target_metadata` at the models' metadata and takes the URL
   from the same runtime configuration as the application.
 - Required column on a table with rows:
-  `op.add_column("t", sa.Column("c", sa.Text(), nullable=False, server_default="..."))`,
+  `op.add_column("t", sa.Column("c", sa.String(32), nullable=False, server_default="..."))`,
   or add it nullable, `op.execute()` the backfill, then
-  `op.alter_column("t", "c", nullable=False)`.
+  `op.alter_column("t", "c", existing_type=sa.String(32), nullable=False)`.
+  MySQL needs `existing_type` on every alter, and accepts no literal default
+  on a `TEXT` column.
 - SQLite cannot alter most constraints in place. Where SQLite is a supported
   engine, set `render_as_batch=True` in `env.py`.
 - `Base.metadata.create_all()` is for tests and throwaway local databases

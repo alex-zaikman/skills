@@ -57,9 +57,9 @@ flowchart LR
     address -. "on its fixes" .-> cleanup
 ```
 
-- `code-conventions` and `test-conventions` are the rule books. The agent
-  follows them while writing code, and the two review skills use them as
-  review criteria.
+- `code-conventions` and `test-conventions` are the rule books the agent
+  follows while writing code, and the two review skills use them as review
+  criteria.
 - `plan-issue` comes first: it leaves a plan with the issue, with a prompt a
   separate agent can run to implement it. The review skills read that plan as
   the statement of scope.
@@ -72,7 +72,9 @@ flowchart LR
   pull request before reviewing, and `address-review` runs it over its own
   fixes. It also works alone, and without it those two skills do a simpler
   pass themselves.
-- `relational-db-guidelines` and `stacked-prs` are independent of the others.
+- `relational-db-guidelines` is a rule book for database work that no other
+  skill depends on.
+- `stacked-prs` is independent of the others.
 
 ### What to install together
 
