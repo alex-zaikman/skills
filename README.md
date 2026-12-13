@@ -1,7 +1,7 @@
 # skills
 
-**Reusable skills for AI coding agents: coding and test conventions, issue
-planning, pull request review, and cleanup.**
+**Reusable skills for AI coding agents: coding, test, and database
+conventions, issue planning, pull request review, and cleanup.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-blueviolet.svg)](https://agentskills.io/specification)
@@ -34,6 +34,7 @@ The agent loads these on its own while it works.
 |---|---|
 | [code-conventions](skills/code-conventions/SKILL.md) | Coding conventions: simplicity, one source of truth, single-concern functions, ownership of state, validation, logging, errors, comments. A core that holds in every language, plus extra rules for Python, TypeScript, and Rust. |
 | [test-conventions](skills/test-conventions/SKILL.md) | Test conventions: what to cover, what to assert, where to put test doubles, isolation, time, cross-platform tests. Extra rules for pytest, Vitest, and Rust. |
+| [relational-db-guidelines](skills/relational-db-guidelines/SKILL.md) | Relational database and ORM guidelines: schema design, migrations, queries and pagination, indexes, transactions, connection pools, and when engine-specific SQL is allowed. Extra rules for SQLAlchemy and Alembic, Prisma, Drizzle, Kysely, SQLx, SeaORM, and Diesel, plus worked examples. |
 
 ### Workflow
 
@@ -71,7 +72,7 @@ flowchart LR
   pull request before reviewing, and `address-review` runs it over its own
   fixes. It also works alone, and without it those two skills do a simpler
   pass themselves.
-- `stacked-prs` is independent of the others.
+- `relational-db-guidelines` and `stacked-prs` are independent of the others.
 
 ### What to install together
 
@@ -80,7 +81,7 @@ flowchart LR
 | `pr-review` | `address-review`, `code-cleanup`, `code-conventions`, `test-conventions` |
 | `address-review` | `code-cleanup`, `code-conventions`, `test-conventions` |
 | `plan-issue` | `code-conventions`, `test-conventions` |
-| `code-conventions`, `test-conventions`, `code-cleanup`, `stacked-prs` | Nothing. They work alone. |
+| `code-conventions`, `test-conventions`, `relational-db-guidelines`, `code-cleanup`, `stacked-prs` | Nothing. They work alone. |
 
 ## Requirements
 
@@ -89,7 +90,7 @@ flowchart LR
 | `pr-review`, `address-review` | `git` and the [GitHub CLI](https://cli.github.com) (`gh`), signed in, in a repository hosted on GitHub. |
 | `stacked-prs` | The same, plus the `gh stack` extension. The skill checks for it and asks before installing it. |
 | `plan-issue` | `git` only. |
-| `code-conventions`, `test-conventions` | Nothing. |
+| `code-conventions`, `test-conventions`, `relational-db-guidelines` | Nothing. |
 
 Issues and tickets come from GitHub Issues by default. Name another tracker
 and the skills use the tool your agent has for it. With no tracker,
