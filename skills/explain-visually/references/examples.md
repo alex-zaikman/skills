@@ -1,5 +1,7 @@
 # Worked examples
 
+Language-specific test cases are available in [Python](python.md), [TypeScript](typescript.md), [Rust](rust.md), [Elixir](elixir.md), [Helm](helm.md) or [Terraform](terraform.md).
+
 These examples are illustrative. Where two versions of a diagram appear, select one for the destination.
 
 ## Walk me through the import plan
@@ -12,37 +14,50 @@ Today, workspace admins invite each member separately. The pilot lets them uploa
 | **No automatic retries** | A second send could duplicate invitations. | Admins resend failures. |
 | **Guest invites deferred** | The guest policy is still open. | Members only in the pilot. |
 
-## What does this function do?
-
-Given `def page(rows, size=20): return rows[:size]`, the caller gets the first part of a list.
-
-```text
-25 rows -> page(rows)     -> first 20  (default)
-        -> page(rows, 25) -> all 25    (override)
-```
-
-This function sets no hard cap. It doesn't say why the default is 20.
-
 ## Why did the discount disappear?
 
-The checkout checks the **subtotal after store credit**. A $50 basket can fall below the $50 discount threshold.
+The checkout tests the remaining price after applying store credit.
 
-```text
-Rule: subtotal - credit >= 50
-$50 - $0  = $50  → discount applies
-$50 - $1  = $49  → discount skipped
+```python
+return price - credit >= 50
 ```
 
-The expression tells us when the discount applies. It doesn't say why the store chose that policy.
+A $50 basket with $1 of credit → $49 remaining → no discount. Without credit, exactly $50 qualifies because the check includes equality.
 
-## What changed when the lookup switched from `cache.get(key) or load(key)` to an explicit Python membership check?
+## When can another save start?
 
-With `cache[key] if key in cache else load(key)`, a saved zero now counts as a hit.
+The editor waits for the upload before making the button available again, even if the upload fails.
 
-| Same input | Before | After |
-| --- | --- | --- |
-| Key holds 0 | Calls `load` because 0 is falsy | Returns 0 without loading |
-| Key missing | Calls `load` | Calls `load` |
+```typescript
+try {
+  await upload(file);
+} finally {
+  enableSave();
+}
+```
+
+```text
+Start upload ── waiting ── success or error ── enable Save
+```
+
+The button becoming available tells you the attempt ended. It doesn't tell you the file was saved.
+
+## Does a missing setting turn notifications off?
+
+An explicit choice wins. Only a missing setting uses the team's preference.
+
+```rust
+match preference {
+    Some(value) => value,
+    None => team_default,
+}
+```
+
+```text
+Team default is on
+  ├─ Some(false) → off
+  └─ None        → on
+```
 
 ## Same feature, different questions
 

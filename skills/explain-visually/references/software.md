@@ -34,7 +34,13 @@ Industry respondents reported that architecture documentation often went stale o
 
 An interactive execution viewer improved performance in one controlled study. In another experiment, less experienced students took longer with UML diagrams. Neither tested Mermaid in chat ([Cornelissen et al.](https://research.tudelft.nl/files/100853777/A_Controlled_Experiment_for_Program_Comprehension_.pdf), [Gravino et al.](https://www.sciencedirect.com/science/article/pii/S1045926X14001591)).
 
-Use Mermaid for tangled branches or message order when the destination [renders it](https://mermaid.js.org/intro/). Otherwise, indent decisions or number messages in plain text. Keep actor names and outcomes identical. **Drop duplicate visuals and rigid size limits.** A short first answer is a reader preference.
+Use Mermaid for tangled branches or message order when the destination [renders it](https://mermaid.js.org/intro/). Otherwise, indent decisions or number messages in plain text. Keep actor names and outcomes identical. Use the walkthrough length as a reader preference. The research establishes no ideal word count.
+
+## What teammates miss
+
+[Letovsky and Soloway](https://www.cs.kent.edu/~jmaletic/cs69995-PC/papers/letovsky-1986-software.pdf) describe how related lines far apart can hide a single goal. Check where a result is used before explaining what it means. [Zieris and Prechelt](https://page.mi.fu-berlin.de/prechelt/Biblio/ZiePre16-ppknowtrans2.pdf#page=3) observed pairs working from different assumptions. Choose an example where those assumptions predict different outcomes.
+
+[Tracing research](https://faculty.washington.edu/ajko/papers/Xie2018TracingStrategies.pdf) concerns learners. [Peer instruction research](https://www.danielzingaro.com/cae14.pdf) uses a new problem to check understanding. Our adaptation is to silently try a nearby case before sending the answer. Neither study establishes a universal format for professional developers.
 
 ## Conclusion
 
