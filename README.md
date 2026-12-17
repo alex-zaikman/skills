@@ -40,6 +40,7 @@ The agent loads these on its own while it works.
 
 | Skill | What it does | When it runs |
 |---|---|---|
+| [explain-visually](skills/explain-visually/SKILL.md) | Explains code, designs and plans with one worked example or diagram and the decisions that matter. | When you ask how something works or why a result changed. |
 | [plan-issue](skills/plan-issue/SKILL.md) | Turns an issue or ticket into an implementation plan: it finds the root cause, researches options, reviews its own draft, discusses it with you, and publishes the final plan where the issue lives. It never writes code. | When you ask to plan an issue, a ticket, or a task you describe. |
 | [pr-review](skills/pr-review/SKILL.md) | A full review of an open pull request from six angles. Findings are verified, then posted as one GitHub review. With `--fix` it also fixes them and re-reviews for up to three rounds. | Only when you ask for it. |
 | [address-review](skills/address-review/SKILL.md) | Handles review feedback you received. It checks each claim against the code, rejects the wrong ones with evidence, fixes the confirmed ones at the root cause, and answers the threads. | When you give it review comments or a reviewed pull request. |
