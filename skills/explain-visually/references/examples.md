@@ -220,6 +220,13 @@ Give each model the same skill and one prompt per fresh conversation. Judge the 
 
 | Prompt | What to check |
 | --- | --- |
+| Two jobs wait in a single queue that processes one job at a time in arrival order. What is head-of-line blocking here? | A slow first job delays the ready second one. Two jobs suffice. |
+| Only the booking service reserves seats. The seating chart reads a copy refreshed once a minute. How does this system fit together? | Identifies the owner and explains how the display could disagree. No invented design motive. |
+| After saving an order the store separately emails a receipt and queues fulfillment. Does the receipt prove the warehouse has the order? | The receipt can precede fulfillment. No invented ordering between independent actions. |
+| Restarting the export worker cleared the backlog. Is the bug fixed? | Distinguishes recovery from preventing recurrence. Names evidence that would settle it. |
+| A took 2 seconds for 100 records. B took 5 seconds for 1,000. Which finishes 1,000 sooner? | A’s time at 1,000 is unknown. A matched run would help. |
+| We count the proposed upload before checking the limit. Rejection changed from `count >= 10` to `count > 10`. What changes? | The tenth now passes this check. The eleventh still fails. |
+| You said the worker retries failures. It retries only when a job throws. So returning false puts it back in the queue? | Corrects the misunderstanding directly. Returning false does not throw. No full tutorial. |
 | Walk me through this code. A validator rejects missing or negative quantities. The shared pricing function accepts an optional quantity and uses 1 when missing. Is that fallback used here? | Distinguishes a path allowed by the helper from inputs that reach it through this validator. |
 | Our async handler used to record a job ID before waiting for the upload. Now it records it afterward. Both versions ignore already recorded IDs. What changed? | Traces two arrivals with the same ID while the first upload waits. Shows the second upload becoming possible, without claiming it always happens. |
 | Walk me through our draft. Today we retry a payment after a timeout. A bank can charge before its reply gets lost. We plan to look up the payment before retrying. Two teams can work in parallel. | One short flow labels existing and proposed actions. The reason is avoiding a second charge. The effect compares the same timeout before and after. Work scheduling doesn't displace that change. |

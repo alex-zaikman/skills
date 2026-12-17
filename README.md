@@ -40,7 +40,7 @@ The agent loads these on its own while it works.
 
 | Skill | What it does | When it runs |
 |---|---|---|
-| [explain-visually](skills/explain-visually/SKILL.md) | Explains code, designs and plans with one worked example or diagram and the decisions that matter. | When you ask how something works or why a result changed. |
+| [explain-visually](skills/explain-visually/SKILL.md) | Explains concepts, systems, flows, failures, tradeoffs, code changes and plans with concrete examples. | When you ask how something works, why it changed or which option fits. |
 | [plan-issue](skills/plan-issue/SKILL.md) | Turns an issue or ticket into an implementation plan: it finds the root cause, researches options, reviews its own draft, discusses it with you, and publishes the final plan where the issue lives. It never writes code. | When you ask to plan an issue, a ticket, or a task you describe. |
 | [pr-review](skills/pr-review/SKILL.md) | A full review of an open pull request from six angles. Findings are verified, then posted as one GitHub review. With `--fix` it also fixes them and re-reviews for up to three rounds. | Only when you ask for it. |
 | [address-review](skills/address-review/SKILL.md) | Handles review feedback you received. It checks each claim against the code, rejects the wrong ones with evidence, fixes the confirmed ones at the root cause, and answers the threads. | When you give it review comments or a reviewed pull request. |
@@ -145,8 +145,21 @@ Skills installed by hand have no lock file: copy the folder again to update.
 
 ## Use
 
-Once a skill is installed, the agent reads its description and loads it when a
-task matches. You can also name a skill in your request.
+Agents can select installed skills automatically. You can also name a skill
+in your request. [Codex CLI](https://developers.openai.com/codex/skills/#skill-descriptions-in-codex-cli)
+can start with only skill names and paths. If a skill should apply to a
+category of requests, put that rule in [AGENTS.md](https://developers.openai.com/codex/guides/agents-md/).
+This example enables `explain-visually` for explanations and comparisons.
+
+```markdown
+- Before answering a comparison or choice, read and apply `explain-visually`,
+  even when the question looks like simple arithmetic. This includes comparing
+  measurements or deciding whether the evidence supports a conclusion.
+- Also use `explain-visually` for explanations of concepts, code, changes,
+  designs, plans, flows and failures, including follow-up questions.
+  Skip bare lookups, standalone calculations and tasks solely to create,
+  review or execute work.
+```
 
 | You want | Ask the agent |
 |---|---|

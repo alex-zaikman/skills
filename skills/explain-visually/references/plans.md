@@ -1,9 +1,9 @@
-# Explain a plan or architecture
+# Explain a plan or proposed design
 
 - **Design** — Show who owns a rule or follow one request between components. Label arrows with verbs. Distinguish acceptance from completion. Branch independent events or label one possible order. For a design choice, identify the constraint and cost.
 - **Plan** — Read the actual plan. Compare against its starting point unless asked about current deployment. Verify what already exists and what changes from the problem and implementation sections or relevant source. Flag uncertainty instead of guessing. Separate proposals, approvals and verified progress. For delivery questions, show dependencies and parallel work. List order alone establishes no dependency. For completion questions, use the stated acceptance check.
 
-For a **complex plan or architecture question**, even when asked to “walk me through it”, deliver this single view and stop. Use 140–200 words total, including table cells, unless the reader requests a different depth.
+For a **complex plan or proposed design**, even when asked to “walk me through it”, deliver this single view and stop. Use 140–200 words total, including table cells, unless the reader requests a different depth.
 
 1. **Big picture.** In two or three sentences, show who had a problem, what happened and what changes. Introduce components by their job. Put scope and status in the title if useful.
 2. **How it works.** Pick the smallest visual that lets a reader predict the result. For architecture, follow one example through the component that makes the decision to the visible outcome. When something changes, label the reused and changed behavior directly in the visual. Use the source's status (existing, proposed or shipped). If there is no comparison, don't manufacture one.

@@ -15,6 +15,15 @@ The screen and word targets reflect the reader's preference for brevity. The res
 - [The Feynman technique](https://fs.blog/feynman-technique/) suggests explaining in simple language to expose gaps. Use it as an editing heuristic. For example, replace “a synchronization issue” with the specific missed update when the evidence identifies one.
 - [Bisra and colleagues on self-explanation](https://eric.ed.gov/?id=EJ1186664) studied learners generating their own explanations. This is distinct from reading a model's answer. For tutoring, a useful optional exercise is to predict a result after one input changes. Avoid quizzing someone who asked for a quick answer.
 
+## Match the explanation to the reader's question
+
+- **Concepts and follow-ups.** [Canonical’s writing guide](https://documentation.ubuntu.com/style-guide/) separates explanation from instructions. [Conversation research across 12 languages](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0136100) found that specific requests for clarification tend to receive shorter replies. Reuse the reader’s terms and repair the missing step.
+- **Architecture and flows.** [ISO 42010](https://www.iso.org/standard/74393.html) leaves the medium open. [RFC 3665](https://www.rfc-editor.org/rfc/rfc3665.html#section-3.9) uses text columns to show real protocol exchanges. Show ownership for structural questions and required order for execution questions. A [sampled trace](https://research.google/pubs/dapper-a-large-scale-distributed-systems-tracing-infrastructure/) shows one run.
+- **Failures.** [GitHub’s 2018 incident](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/) illustrates why restoring a connection and restoring consistent service can be separate events. Show which outcome the evidence supports.
+- **Decisions and diffs.** [SEI’s tradeoff analysis](https://www.sei.cmu.edu/library/the-architecture-tradeoff-analysis-method/) examines interacting qualities. [Research on understanding code changes](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/07/howdosoftwareengineersunderstandcodechanges_fse2012.pdf) highlights rationale. Explain the deciding constraint or the behavioral difference and distinguish documented reasons from inference.
+
+These are adaptations for short answers. The size limits are reader preferences. Test the result on a new case, allowing any visual that makes the right prediction easy.
+
 ## Portability
 
 Follow the [Agent Skills specification](https://agentskills.io/specification) for the portable entry point. Keep the core instructions usable when copied into a plain prompt. [Mermaid flowcharts](https://mermaid.js.org/syntax/flowchart.html) and [sequence diagrams](https://mermaid.js.org/syntax/sequenceDiagram) express decisions and time order. [Rendering](https://mermaid.js.org/intro/) depends on the destination. A model's ability to write the syntax says nothing about whether a reader will see a diagram.

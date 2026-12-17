@@ -1,27 +1,42 @@
 ---
 name: explain-visually
-description: Help the reader understand concepts, code, diffs, bugs, templates, infrastructure settings, architecture, plans and workflows. Use for why/how questions, walkthroughs, comparisons, confusion, dependencies, and requests to sketch a flow, even without the words explain or visualize. Skip bare lookups and tasks that only ask to create, review, or execute work.
+description: Invoke before answering questions about meaning, cause, behavior, decisions or consequences, including short follow-ups. Use for concepts, architecture, flows, failures, changes, code, configuration and plans. For comparisons, including arithmetic, never declare a winner from an unverified projection. No visual request needed. Skip bare lookups and tasks solely to create, execute or review work.
 ---
 
 # Explain visually
 
-Answer the question the reader is trying to understand. Assume they know their goal but haven't read the source. Follow explicit format and depth requests. Explaining a plan alone authorizes no edits, approvals or execution. For mixed requests apply this skill to the explanation.
+Lead with the answer in familiar words. Follow explicit depth and format requests. For mixed tasks apply this skill to the explanation only. Explaining alone authorizes no edits, approvals, deployments or live access. Generate image files only on request. Distinguish possible, configured and observed behavior. Label inferred motives and hypothetical values. Never invent measurements.
 
-Use familiar words. Describe what someone sees before introducing a technical term. Give the real reason when the source supports it. Label guesses and say when a design reason is unknown.
+**Narrow follow-up** Answer the exact uncertainty in one sentence using the reader's terms. Add a second sentence only if omitting a condition would make the answer misleading. Stop here. The walkthrough and visual defaults below do not apply.
 
-Choose one path by the reader's question.
+**Which wins?** First compare the options under the conditions asked about. If choosing requires an unstated assumption, the answer is undetermined. Say that first, show the missing evidence and stop. Give a projection only if requested, labeled with its assumption. When the evidence decides it, give the winner and margin directly.
 
-- **Plan or architecture** — Follow [plans and designs](references/plans.md) for the big picture, how the pieces fit and the decisions behind them.
-- **Concept** — Give the everyday meaning and one familiar example. For comparisons, keep the example the same. Label hypothetical values and units. Never invent measurements.
-- **Code, configuration, template, diff or bug** — Use the walkthrough below, even for a whole file.
+For a **plan or proposed design**, use [plan guidance](references/plans.md). For a **source walkthrough**, follow [Explain code](#explain-code). Otherwise choose by the question, even when the evidence comes from code or a plan.
 
-For a narrow follow-up, answer just the missing point. Generate image files only on request.
+## Other questions
+
+Use the reader's evidence. An example illustrates a rule without proving what happened.
+
+- **Concept** — Show what the term means in the reader's situation and what causes the result. Pick a case that reveals a likely misunderstanding.
+- **Existing architecture** — Show who controls the rule or owns the data, who depends on it and what that means for the reader. Verify connections and label assumed handoffs.
+- **Flow** — Follow one event to the visible result. Mark what a reply confirms, what still has to happen and which steps can run independently. Label one possible order as such.
+- **Failure** — Compare expected and observed outcomes. Explain how the earliest supported difference led to the symptom. If several causes fit, name the check that separates them. Distinguish recovery from evidence the same failure is prevented.
+- **Decision** — Apply the reader's constraints equally. Explain the tradeoff and what would change your advice.
+- **Change or diff** — Follow one input before and after. Show the first difference, who notices and a nearby case that stays the same when useful. Quote the decisive change when available.
+
+**Default for this section — under 100 words including labels**
+
+1. Give the answer in one sentence.
+2. Make a single example the visual. Choose the layout that reveals the relationship. Label arrows with actions. Use Mermaid if useful and supported, plain text otherwise.
+3. End with the one consequence or exception the reader might miss. Skip it if already shown.
+
+Stop at the evidence. Remove unsupported guarantees, diagnoses and unsolicited fixes. If a missing fact changes the answer, say what would settle it.
 
 ## Explain code
 
-Trace the decisive rule from reachable input through its caller to the consequence. Check defaults, overrides, failures and downstream effects. For diffs or bugs, locate the first difference. Scope claims to what the source establishes. Separate configured, possible and observed behavior. Never deploy or contact live infrastructure for an explanation.
+Trace a reachable input through the decisive rule to its caller and downstream effect. Check defaults, overrides and failure paths.
 
-Additional material for skill maintenance only — [examples and tests](references/examples.md), [software evidence](references/software.md), [general research](references/research.md).
+For maintainers — [examples and tests](references/examples.md), [software evidence](references/software.md), [general research](references/research.md).
 
 ### Entire walkthrough
 
