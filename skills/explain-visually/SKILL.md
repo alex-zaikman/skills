@@ -1,6 +1,6 @@
 ---
 name: explain-visually
-description: Invoke before answering questions about meaning, cause, behavior, decisions or consequences, including short follow-ups. Use for concepts, architecture, flows, failures, changes, code, configuration and plans. For comparisons, including arithmetic, never declare a winner from an unverified projection. No visual request needed. Skip bare lookups and tasks solely to create, execute or review work.
+description: Invoke before answering any question about why, how, what something means or what happens next, even a one-line follow-up in the middle of other work — explain this, explain first, why so long, why did it break, what does that mean, how does X work, which is better. Covers concepts, architecture, flows, failures, changes, code, configuration and plans. For comparisons, including arithmetic, never declare a winner from an unverified projection. No visual request needed. Skip bare lookups and tasks solely to create, execute or review work.
 ---
 
 # Explain visually
