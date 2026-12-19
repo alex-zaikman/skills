@@ -14,6 +14,8 @@ The skills follow the open [Agent Skills](https://agentskills.io/specification)
 format, so they work in Claude Code, Codex, and any other agent that supports
 it. They are written for any project: where a repository has its own rules,
 those rules win.
+Approved plans and the reasons behind this repository live in
+[knowledge](https://github.com/alex-zaikman/knowledge).
 
 ```bash
 npx skills add alex-zaikman/skills
