@@ -38,25 +38,26 @@ Rank changes by how often they help, what could break and how much work they dis
 
 ### Report format
 
-Unless the user asks otherwise, fill this Markdown template for audits (under 150 words). Replace the brackets and end after the next step.
+Unless asked otherwise, keep audits under 150 words. Compare the largest source file, the most frequently changed file and one other strong candidate. Rank distinct files by benefit. Include a reason to leave a candidate alone when appropriate.
 
 ```markdown
 **Verdict** — [One sentence on what works and the main difficulty.]
 
-| Evidence | Path | Lines |
-|---|---|---:|
-| Source | `[file]` | [count] |
-| Test | `[matching test file]` | [count] |
+| Rank | File | Lines | Churn | Recommendation |
+|---:|---|---:|---:|---|
+| 1 | `[path]` | [count] | [count] | [action and reason] |
+| 2 | `[path]` | [count] | [count] | [action and reason] |
+| 3 | `[path]` | [count] | [count] | [action and reason] |
 
-**Findings**
-1. [Specific task that is hard today] — [smallest change that helps].
+Churn = commits touching the file in the last 100 non-merge commits.
 
-**Next step** — [Name one actual function or test group, where it should go and what must keep working.]
+**First change** — [One specific change for rank 1, naming the symbol and its destination.]
+**Verify** — [Existing matching test path, line count and behavior to preserve.]
 ```
 
-Keep both evidence rows for code audits. Verify counts, use short repository-relative paths and say if no matching test was found. For guidance audits, use the relevant documents instead. Rank up to three findings. Include churn only if it changes the priority. If no change is worthwhile, end after the evidence and a brief reason. Omit process notes and repeated facts. Mention limitations that affect the verdict.
+Keep table cells brief. Use short repository-relative paths. Verify counts. A file missing from the churn ranking has unknown churn, not zero. Use — for unavailable data. Say if no matching test was found. Drop unused rows. For guidance audits, compare documents instead. If nothing merits a change, stop after the table and churn definition.
 
-For a **plan**, replace the next step with ordered changes, destinations, risks and checks. For **execution**, use the results in step 6 instead of the audit.
+For a **plan**, replace the first change with ordered changes, destinations, risks and checks. For **execution**, use step 6 instead.
 
 ## 3. Establish a baseline
 
