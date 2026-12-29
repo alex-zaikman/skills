@@ -19,10 +19,9 @@ Read the repository's guidance and check what it owns and retains. Exclude vendo
 
 Read [structure principles](references/structure-principles.md) before judging a layout. For guidance work, read [guidance files](references/guidance-files.md). For cleanup, read [clearing clutter](references/clearing-clutter.md) before selecting candidates.
 
-Before ranking findings, check each item that applies within scope.
+For code surveys, run [scripts/survey.sh](scripts/survey.sh) with Bash from the repository root using the script’s path in this skill. It lists up to ten results per category for tracked files. Check for missed languages, test conventions and generated files. Supplement the results or measure manually if needed.
 
-- Measure the largest hand-written source and test files separately.
-- Read the leading candidates. Which concerns change independently?
+- Review source and test rankings separately. Inspect leading files in **both**, including tests for any proposed source split. Which concerns change independently?
 - Trace features to their tests, fixtures and helpers. Where is the path unclear?
 - Check for duplicated logic and scattered helpers.
 - Compare related modules. Which existing layout already works well?
@@ -31,7 +30,7 @@ Before ranking findings, check each item that applies within scope.
 
 Trace common tasks. Where would a newcomer look first? Can they find the matching tests, choose a helper and place a new sibling? Apply the same questions to the proposed layout.
 
-Cite paths and measurements for the strongest candidates, even when recommending no change. Flag misleading names and dependencies that cross ownership boundaries. Leave a long, coherent file alone.
+For code audits, cite a path and measurement from each nonempty ranking of source and tests, even when recommending no change. Flag misleading names and dependencies that cross ownership boundaries. Leave a long, coherent file alone.
 
 Rank changes by how often they help, what could break and how much work they disrupt. Check consumers before proposing a move, including public imports, string references, package contents, CI filters, test discovery, directory-specific settings and ownership rules. Check whether paths determine logger or metric names, serialized type names or plugin IDs. Stop if the benefit is marginal.
 
