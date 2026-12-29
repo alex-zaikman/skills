@@ -15,15 +15,23 @@ Match the user's request. Start read-only.
 - **Plan** — Add the proposed layout, ordered changes, risks and verification for each. Stop before step 3. Write a plan file only if requested.
 - **Execute** — Carry out the requested changes through step 6. Keep unrelated work intact.
 
-Read the repository's guidance and check what it owns and retains. Inspect the affected area and a sibling that already works well. Exclude vendored code, generated output and migrations from layout changes.
+Read the repository's guidance and check what it owns and retains. Exclude vendored code, generated output and migrations from layout changes.
 
 Read [structure principles](references/structure-principles.md) before judging a layout. For guidance work, read [guidance files](references/guidance-files.md). For cleanup, read [clearing clutter](references/clearing-clutter.md) before selecting candidates.
+
+Before ranking findings, check each item that applies within scope.
+
+- Measure the largest hand-written source and test files separately.
+- Read the leading candidates. Which concerns change independently?
+- Trace features to their tests, fixtures and helpers. Where is the path unclear?
+- Check for duplicated logic and scattered helpers.
+- Compare related modules. Which existing layout already works well?
 
 ## 2. Diagnose and prioritize
 
 Trace common tasks. Where would a newcomer look first? Can they find the matching tests, choose a helper and place a new sibling? Apply the same questions to the proposed layout.
 
-Use paths and measurements to support findings. Look for scattered features, mixed concerns, duplicate helpers, misleading names and dependencies that cross ownership boundaries. Leave a long, coherent file alone.
+Cite paths and measurements for the strongest candidates, even when recommending no change. Flag misleading names and dependencies that cross ownership boundaries. Leave a long, coherent file alone.
 
 Rank changes by how often they help, what could break and how much work they disrupt. Check consumers before proposing a move, including public imports, string references, package contents, CI filters, test discovery, directory-specific settings and ownership rules. Check whether paths determine logger or metric names, serialized type names or plugin IDs. Stop if the benefit is marginal.
 
