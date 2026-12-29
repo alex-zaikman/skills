@@ -19,7 +19,7 @@ Read the repository's guidance and check what it owns and retains. Exclude vendo
 
 Read [structure principles](references/structure-principles.md) before judging a layout. For guidance work, read [guidance files](references/guidance-files.md). For cleanup, read [clearing clutter](references/clearing-clutter.md) before selecting candidates.
 
-For code surveys, run [scripts/survey.sh](scripts/survey.sh) with Bash from the repository root using the script’s path in this skill. It lists up to ten results per category for tracked files. Check for missed languages, test conventions and generated files. Supplement the results or measure manually if needed.
+For code surveys, run [survey.sh](scripts/survey.sh) from the installed skill folder with `bash scripts/survey.sh /path/to/repo`. It uses Git, `xargs`, `wc`, `awk` and `sort` to read tracked files in the working tree. It lists up to ten entries per group. Source, tests and potential catch-alls are ranked by line count. Directories are ranked by direct file count. Check for missed languages, test conventions and generated files. Supplement the results or measure manually if needed.
 
 - Review source and test rankings separately. Inspect leading files in **both**, including tests for any proposed source split. Which concerns change independently?
 - Trace features to their tests, fixtures and helpers. Where is the path unclear?

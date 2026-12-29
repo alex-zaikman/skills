@@ -1,7 +1,7 @@
 # skills
 
 **Reusable skills for AI coding agents: coding, test, and database
-conventions, issue planning, pull request review, and cleanup.**
+conventions, issue planning, pull request review, repository structure, and cleanup.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-blueviolet.svg)](https://agentskills.io/specification)
@@ -78,6 +78,8 @@ flowchart LR
   pass themselves.
 - `relational-db-guidelines` is a rule book for database work that no other
   skill depends on.
+- `improve-repo-structure` works independently. Use it for repository layout
+  and navigation. Use `code-cleanup` to simplify changed code.
 - `stacked-prs` is independent of the others.
 
 ### What to install together
@@ -96,6 +98,7 @@ flowchart LR
 | `pr-review`, `address-review` | `git` and the [GitHub CLI](https://cli.github.com) (`gh`), signed in, in a repository hosted on GitHub. |
 | `stacked-prs` | The same, plus the `gh stack` extension. The skill checks for it and asks before installing it. |
 | `plan-issue` | `git` only. |
+| `improve-repo-structure` | The optional [survey script](skills/improve-repo-structure/scripts/survey.sh) uses Bash, Git, `xargs`, `wc`, `awk` and `sort`. The agent can survey manually. |
 | `code-conventions`, `test-conventions`, `relational-db-guidelines` | Nothing. |
 
 Issues and tickets come from GitHub Issues by default. Name another tracker
@@ -171,6 +174,8 @@ This example enables `explain-visually` for explanations and comparisons.
 | A review, then the findings fixed | "Use pr-review on PR 123 with --fix" |
 | Feedback on your pull request handled | "Address the review on my PR" |
 | Pasted review comments checked and fixed | "Here is a review, assess and fix it", followed by the comments |
+| A read-only layout audit | "Use improve-repo-structure to rank the areas worth reorganizing. Show evidence from source and tests." |
+| A restructuring plan | "Plan how to reorganize our tests without changing any files." |
 | Changed code cleaned up, behavior unchanged | "Clean up this branch" |
 | A large change split into a stack | "Split this branch into stacked PRs" |
 
@@ -193,6 +198,7 @@ skills/
   <skill-name>/
     SKILL.md        # the skill: its description and instructions
     references/     # docs the skill links to, read only when needed
+    scripts/        # optional tools a skill can run, such as survey.sh
 shared/             # one copy of each doc that several skills use
 .claude/skills      # link to skills/, so Claude Code finds them in a checkout
 .agents/skills      # link to skills/, so Codex finds them in a checkout
