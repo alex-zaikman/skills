@@ -19,7 +19,9 @@ Read the repository's guidance and check what it owns and retains. Exclude vendo
 
 Read [structure principles](references/structure-principles.md) before judging a layout. For repository audits and guidance work, read [guidance files](references/guidance-files.md). For cleanup, read [clearing clutter](references/clearing-clutter.md) before selecting candidates.
 
-For code surveys, run [survey.sh](scripts/survey.sh) from the installed skill folder with `bash scripts/survey.sh /path/to/repo`. It uses Git, `xargs`, `wc`, `awk` and `sort` to read tracked files in the working tree. It lists up to ten entries per group. Source, tests, Markdown and potential catch-alls are ranked by line count. Directories are ranked by direct file count. Check for missed languages, test conventions and generated files. Supplement the results or measure manually if needed.
+From this skill folder, run [survey.sh](scripts/survey.sh) with `bash scripts/survey.sh /path/to/repo`. It uses Git, awk and sort to rank nonempty tracked text in the working tree, including unfamiliar extensions and extensionless scripts. It shows up to ten entries per group.
+
+The rankings are candidates. Check the repository’s conventions before judging source, tests, Markdown, data and configuration. Directory counts and churn cover source and test candidates only. Git attributes, paths and first-line markers filter likely generated and vendored content. Check for omissions and survey manually if needed.
 
 Churn counts how many of the last 100 available non-merge commits touched each current path. Compare it with size and inspect what changed before prioritizing a split. Frequent edits alone can reflect normal work. Shallow history and renames can undercount.
 
