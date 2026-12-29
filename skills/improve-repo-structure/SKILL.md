@@ -32,9 +32,31 @@ Churn counts how many of the last 100 available non-merge commits touched each c
 
 Trace common tasks. Where would a newcomer look first? Can they find the matching tests, choose a helper and place a new sibling? Apply the same questions to the proposed layout.
 
-For code audits, cite a path and measurement from each nonempty ranking of source and tests, even when recommending no change. Flag misleading names and dependencies that cross ownership boundaries. Leave a long, coherent file alone.
+Flag misleading names and dependencies that cross ownership boundaries. Leave a long, coherent file alone.
 
 Rank changes by how often they help, what could break and how much work they disrupt. Check consumers before proposing a move, including public imports, string references, package contents, CI filters, test discovery, directory-specific settings and ownership rules. Check whether paths determine logger or metric names, serialized type names or plugin IDs. Stop if the benefit is marginal.
+
+### Report format
+
+Unless the user asks otherwise, fill this Markdown template for audits (under 150 words). Replace the brackets and end after the next step.
+
+```markdown
+**Verdict** — [One sentence on what works and the main difficulty.]
+
+| Evidence | Path | Lines |
+|---|---|---:|
+| Source | `[file]` | [count] |
+| Test | `[matching test file]` | [count] |
+
+**Findings**
+1. [Specific task that is hard today] — [smallest change that helps].
+
+**Next step** — [Name one actual function or test group, where it should go and what must keep working.]
+```
+
+Keep both evidence rows for code audits. Verify counts, use short repository-relative paths and say if no matching test was found. For guidance audits, use the relevant documents instead. Rank up to three findings. Include churn only if it changes the priority. If no change is worthwhile, end after the evidence and a brief reason. Omit process notes and repeated facts. Mention limitations that affect the verdict.
+
+For a **plan**, replace the next step with ordered changes, destinations, risks and checks. For **execution**, use the results in step 6 instead of the audit.
 
 ## 3. Establish a baseline
 
@@ -66,7 +88,7 @@ Compare against step 3 using the repository's tools. Apply only the checks relev
 
 ## 6. Report and decide whether to continue
 
-Summarize what became easier to find, what ran and passed, what failed or remains unverified, and what you deliberately left alone. Identify the revision checked when available.
+Lead with the outcome. Use **Changed**, **Verified** and **Remaining** to summarize affected paths, checks and results at the tested revision, and anything deferred, failed or unverified. Omit empty sections.
 
 Repeat steps 3–5 only for remaining work in scope that is worth its cost. Stop when further moves would add churn without a clear benefit.
 

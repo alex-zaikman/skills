@@ -80,7 +80,10 @@ flowchart LR
   skill depends on.
 - `improve-repo-structure` works independently. Use it for repository layout
   and navigation. Its survey highlights large files and the paths touched most
-  often in the last 100 non-merge commits. Use `code-cleanup` to simplify changed code.
+  often in the last 100 non-merge commits. A read-only audit pairs source
+  and test evidence with up to three findings and one concrete next step.
+  If the layout already works, it explains why to leave it alone.
+  Use `code-cleanup` to simplify changed code.
 - `stacked-prs` is independent of the others.
 
 ### What to install together
