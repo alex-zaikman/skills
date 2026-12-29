@@ -79,11 +79,10 @@ flowchart LR
 - `relational-db-guidelines` is a rule book for database work that no other
   skill depends on.
 - `improve-repo-structure` works independently. Use it for repository layout
-  and navigation. Its survey highlights large files and the paths touched most
-  often in the last 100 non-merge commits. A read-only audit ranks up to
-  three files by benefit, shows size and churn, and recommends one concrete
-  first change with matching test evidence.
-  If the layout already works, it explains why to leave it alone.
+  and navigation. Its survey highlights large files, Markdown guides and
+  frequently edited code. The audit lists failed checks by severity, then
+  unchecked items and passes. Each failure includes evidence and a suggested
+  fix. The first recommendation includes a way to verify it.
   Use `code-cleanup` to simplify changed code.
 - `stacked-prs` is independent of the others.
 
@@ -179,7 +178,7 @@ This example enables `explain-visually` for explanations and comparisons.
 | A review, then the findings fixed | "Use pr-review on PR 123 with --fix" |
 | Feedback on your pull request handled | "Address the review on my PR" |
 | Pasted review comments checked and fixed | "Here is a review, assess and fix it", followed by the comments |
-| A read-only layout audit | "Use improve-repo-structure to rank the areas worth reorganizing. Show evidence from source and tests." |
+| A read-only layout audit | "Use improve-repo-structure to audit the code, tests and Markdown. Show what passed, what failed and what to fix first." |
 | A restructuring plan | "Plan how to reorganize our tests without changing any files." |
 | Changed code cleaned up, behavior unchanged | "Clean up this branch" |
 | A large change split into a stack | "Split this branch into stacked PRs" |

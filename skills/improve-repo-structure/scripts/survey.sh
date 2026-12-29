@@ -11,7 +11,7 @@ git ls-files -z | while IFS= read -r -d '' path; do
         */generated.*|*.generated.*|*.gen.*|*.min.*|*.pb.go|*$'\n'*) continue ;;
     esac
     case "$path" in
-        *.rs|*.py|*.pyi|*.go|*.js|*.jsx|*.mjs|*.cjs|*.ts|*.tsx|*.mts|*.cts|*.vue|*.svelte) ;;
+        *.md|*.mdx|*.rs|*.py|*.pyi|*.go|*.js|*.jsx|*.mjs|*.cjs|*.ts|*.tsx|*.mts|*.cts|*.vue|*.svelte) ;;
         *.c|*.cc|*.cpp|*.h|*.hpp|*.cs|*.java|*.kt|*.scala|*.swift|*.m|*.rb|*.php|*.sh|*.bash|*.lua|*.ex|*.exs|*.dart|*.sql) ;;
         *) continue ;;
     esac
@@ -30,6 +30,10 @@ done | xargs -0 wc -l | awk '
     $2 ~ /^\.\// {
         lines = $1
         sub(/^[[:space:]]*[0-9]+[[:space:]]+\.\//, "")
+        if (tolower($0) ~ /\.mdx?$/) {
+            print lines, ($0 ~ /\// ? "Docs" : "Root"), $0
+            next
+        }
         if ($0 in touches) print touches[$0], "Churn", $0
         name = tolower($0)
         is_test = (name ~ /(^|\/)(__tests__|tests?|specs?|e2e)\/|(^|\/)test_|[._](test|spec)s?\./ || $0 ~ /(Test|Spec)s?\./)
@@ -51,6 +55,8 @@ done | xargs -0 wc -l | awk '
         printf "Tests (lines)\n%s", rows["Tests"]
         printf "Directories (direct files)\n%s", rows["Directories"]
         printf "Possible catch-alls (lines)\n%s", rows["Helpers"]
+        printf "Root Markdown (lines)\n%s", rows["Root"]
+        printf "Other Markdown (lines)\n%s", rows["Docs"]
         printf "Churn (touches in last 100 non-merge commits)\n%s", rows["Churn"]
     }
 '

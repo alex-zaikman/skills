@@ -17,9 +17,9 @@ Match the user's request. Start read-only.
 
 Read the repository's guidance and check what it owns and retains. Exclude vendored code, generated output and migrations from layout changes.
 
-Read [structure principles](references/structure-principles.md) before judging a layout. For guidance work, read [guidance files](references/guidance-files.md). For cleanup, read [clearing clutter](references/clearing-clutter.md) before selecting candidates.
+Read [structure principles](references/structure-principles.md) before judging a layout. For repository audits and guidance work, read [guidance files](references/guidance-files.md). For cleanup, read [clearing clutter](references/clearing-clutter.md) before selecting candidates.
 
-For code surveys, run [survey.sh](scripts/survey.sh) from the installed skill folder with `bash scripts/survey.sh /path/to/repo`. It uses Git, `xargs`, `wc`, `awk` and `sort` to read tracked files in the working tree. It lists up to ten entries per group. Source, tests and potential catch-alls are ranked by line count. Directories are ranked by direct file count. Check for missed languages, test conventions and generated files. Supplement the results or measure manually if needed.
+For code surveys, run [survey.sh](scripts/survey.sh) from the installed skill folder with `bash scripts/survey.sh /path/to/repo`. It uses Git, `xargs`, `wc`, `awk` and `sort` to read tracked files in the working tree. It lists up to ten entries per group. Source, tests, Markdown and potential catch-alls are ranked by line count. Directories are ranked by direct file count. Check for missed languages, test conventions and generated files. Supplement the results or measure manually if needed.
 
 Churn counts how many of the last 100 available non-merge commits touched each current path. Compare it with size and inspect what changed before prioritizing a split. Frequent edits alone can reflect normal work. Shallow history and renames can undercount.
 
@@ -36,28 +36,46 @@ Flag misleading names and dependencies that cross ownership boundaries. Leave a 
 
 Rank changes by how often they help, what could break and how much work they disrupt. Check consumers before proposing a move, including public imports, string references, package contents, CI filters, test discovery, directory-specific settings and ownership rules. Check whether paths determine logger or metric names, serialized type names or plugin IDs. Stop if the benefit is marginal.
 
+For repository audits, inventory tracked Markdown. Read root guidance, follow imports and symlinks once, and sample the largest relevant guides. Trace setup and test instructions through the actual command definitions, required settings, sample tests and CI. Verify examples and links from the intended reader’s perspective, including public package readers. A command name alone cannot establish accuracy. Check headings, prerequisites, local links, stale instructions and duplicated rules. Identify specific sections that delay the reader or belong in a task guide. Length alone never fails a document. Report which files you inspected and any gaps.
+
 ### Report format
 
-Unless asked otherwise, keep audits under 150 words. Compare the largest source file, the most frequently changed file and one other strong candidate. Rank distinct files by benefit. Include a reason to leave a candidate alone when appropriate.
+Fill every row for a full audit. Narrow the checklist only when the user narrows the scope. Keep cells short. Repeat a row for independent failures. Sort the completed table by severity.
 
 ```markdown
-**Verdict** — [One sentence on what works and the main difficulty.]
+**Verdict** — [Most important action or reason to stop.]
 
-| Rank | File | Lines | Churn | Recommendation |
-|---:|---|---:|---:|---|
-| 1 | `[path]` | [count] | [count] | [action and reason] |
-| 2 | `[path]` | [count] | [count] | [action and reason] |
-| 3 | `[path]` | [count] | [count] | [action and reason] |
+**Scope** — [Revision, sampled documents and code, what was not run.]
 
-Churn = commits touching the file in the last 100 non-merge commits.
+| Severity | Result | Check | Evidence | Suggested action |
+|---|---|---|---|---|
+| | | README clarity and first run | | |
+| | | README brevity | | |
+| | | Agent guidance brevity | | |
+| | | Rule ownership and repetition | | |
+| | | Links and reader access | | |
+| | | Setup command accuracy | | |
+| | | Test command accuracy | | |
+| | | Guide navigation | | |
+| | | Layout and naming | | |
+| | | Separation of concerns | | |
+| | | Dependency direction | | |
+| | | Duplicate logic | | |
+| | | Source-to-test mapping | | |
+| | | Test organization | | |
+| | | Shared fixtures | | |
+| | | Stale or misplaced files | | |
+| | | Generated and vendor boundaries | | |
 
-**First change** — [One specific change for rank 1, naming the symbol and its destination.]
-**Verify** — [Existing matching test path, line count and behavior to preserve.]
+**First change** — [One bounded fix for the highest priority failure.]
+**Verify** — [Check to run and what must stay true.]
 ```
 
-Keep table cells brief. Use short repository-relative paths. Verify counts. A file missing from the churn ranking has unknown churn, not zero. Use — for unavailable data. Say if no matching test was found. Drop unused rows. For guidance audits, compare documents instead. If nothing merits a change, stop after the table and churn definition.
+Use **Fail**, **Unchecked**, **Pass** or **N/A**. Order failures by impact. **High** blocks a common task or risks incorrect behavior. **Medium** creates recurring confusion or avoidable work. **Low** is localized friction. Follow failures with unchecked items and missing evidence, then passes and inapplicable checks. Use — for their severity. A pass requires observed evidence. Label samples. Never invent failures to fill the table.
 
-For a **plan**, replace the first change with ordered changes, destinations, risks and checks. For **execution**, use step 6 instead.
+Include measured source, matching test and guidance paths with line counts. Use churn to prioritize where relevant, copying only exact path counts from the survey’s last 100 non-merge commits. Omit unlisted counts. With no failures, omit the first change and verification.
+
+For a **plan**, follow the table with ordered changes, destinations, risks and checks. For **execution**, use step 6 instead.
 
 ## 3. Establish a baseline
 
