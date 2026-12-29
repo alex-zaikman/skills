@@ -79,10 +79,11 @@ flowchart LR
 - `relational-db-guidelines` is a rule book for database work that no other
   skill depends on.
 - `improve-repo-structure` works independently. Use it for repository layout
-  and navigation. Its survey highlights large files, Markdown guides and
-  frequently edited code. The audit lists failed checks by severity, then
-  unchecked items and passes. Each failure includes evidence and a suggested
-  fix. The first recommendation includes a way to verify it.
+  and navigation. Its survey finds tracked text regardless of language or
+  file extension. It ranks likely source, tests, Markdown and data separately.
+  The audit lists failures by severity, then unchecked items and passes.
+  Each failure includes evidence and a suggested fix. The first
+  recommendation includes a way to verify it.
   Use `code-cleanup` to simplify changed code.
 - `stacked-prs` is independent of the others.
 
@@ -102,7 +103,7 @@ flowchart LR
 | `pr-review`, `address-review` | `git` and the [GitHub CLI](https://cli.github.com) (`gh`), signed in, in a repository hosted on GitHub. |
 | `stacked-prs` | The same, plus the `gh stack` extension. The skill checks for it and asks before installing it. |
 | `plan-issue` | `git` only. |
-| `improve-repo-structure` | The optional [survey script](skills/improve-repo-structure/scripts/survey.sh) uses Bash, Git, `xargs`, `wc`, `awk` and `sort`. The agent can survey manually. |
+| `improve-repo-structure` | The optional [survey script](skills/improve-repo-structure/scripts/survey.sh) uses Bash, Git, `awk` and `sort`. The agent can survey manually. |
 | `code-conventions`, `test-conventions`, `relational-db-guidelines` | Nothing. |
 
 Issues and tickets come from GitHub Issues by default. Name another tracker
@@ -203,6 +204,7 @@ skills/
     SKILL.md        # the skill: its description and instructions
     references/     # docs the skill links to, read only when needed
     scripts/        # optional tools a skill can run, such as survey.sh
+tests/              # repository checks such as `bash tests/survey.sh`
 shared/             # one copy of each doc that several skills use
 .claude/skills      # link to skills/, so Claude Code finds them in a checkout
 .agents/skills      # link to skills/, so Codex finds them in a checkout
