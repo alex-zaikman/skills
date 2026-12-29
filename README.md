@@ -79,7 +79,8 @@ flowchart LR
 - `relational-db-guidelines` is a rule book for database work that no other
   skill depends on.
 - `improve-repo-structure` works independently. Use it for repository layout
-  and navigation. Use `code-cleanup` to simplify changed code.
+  and navigation. Its survey highlights large files and the paths touched most
+  often in the last 100 non-merge commits. Use `code-cleanup` to simplify changed code.
 - `stacked-prs` is independent of the others.
 
 ### What to install together

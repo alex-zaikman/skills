@@ -22,9 +22,15 @@ git ls-files -z | while IFS= read -r -d '' path; do
     esac
     printf './%s\0' "$path"
 done | xargs -0 wc -l | awk '
+    BEGIN {
+        logcmd = "git -c core.quotePath=false log -100 --no-merges --name-only --format= --ignore-missing HEAD --"
+        while ((logcmd | getline path) > 0) if (path != "") touches[path]++
+        if (close(logcmd) != 0) exit 1
+    }
     $2 ~ /^\.\// {
         lines = $1
         sub(/^[[:space:]]*[0-9]+[[:space:]]+\.\//, "")
+        if ($0 in touches) print touches[$0], "Churn", $0
         name = tolower($0)
         is_test = (name ~ /(^|\/)(__tests__|tests?|specs?|e2e)\/|(^|\/)test_|[._](test|spec)s?\./ || $0 ~ /(Test|Spec)s?\./)
         print lines, (is_test ? "Tests" : "Source"), $0
@@ -45,5 +51,6 @@ done | xargs -0 wc -l | awk '
         printf "Tests (lines)\n%s", rows["Tests"]
         printf "Directories (direct files)\n%s", rows["Directories"]
         printf "Possible catch-alls (lines)\n%s", rows["Helpers"]
+        printf "Churn (touches in last 100 non-merge commits)\n%s", rows["Churn"]
     }
 '

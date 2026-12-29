@@ -21,6 +21,8 @@ Read [structure principles](references/structure-principles.md) before judging a
 
 For code surveys, run [survey.sh](scripts/survey.sh) from the installed skill folder with `bash scripts/survey.sh /path/to/repo`. It uses Git, `xargs`, `wc`, `awk` and `sort` to read tracked files in the working tree. It lists up to ten entries per group. Source, tests and potential catch-alls are ranked by line count. Directories are ranked by direct file count. Check for missed languages, test conventions and generated files. Supplement the results or measure manually if needed.
 
+Churn counts how many of the last 100 available non-merge commits touched each current path. Compare it with size and inspect what changed before prioritizing a split. Frequent edits alone can reflect normal work. Shallow history and renames can undercount.
+
 - Review source and test rankings separately. Inspect leading files in **both**, including tests for any proposed source split. Which concerns change independently?
 - Trace features to their tests, fixtures and helpers. Where is the path unclear?
 - Check for duplicated logic and scattered helpers.
