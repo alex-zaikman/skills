@@ -1,0 +1,64 @@
+---
+name: improve-repo-structure
+description: Audit, plan or carry out repository restructuring while preserving behavior. Use for findability reviews, reorganizing source or tests, splitting mixed concerns, removing dead code or clutter, and simplifying repository guidance such as README, AGENTS.md, CLAUDE.md or CONTRIBUTING.md. Excludes local refactors within one function, feature work and bug fixing.
+---
+
+# Improve a repository's structure
+
+Make it easier to guess where something lives and where the next change belongs. Prefer the smallest change that helps a real task.
+
+## 1. Survey and establish scope
+
+Match the user's request. Start read-only.
+
+- **Audit** — Return ranked findings after step 2. Leave the repository unchanged.
+- **Plan** — Add the proposed layout, ordered changes, risks and verification for each. Stop before step 3. Write a plan file only if requested.
+- **Execute** — Carry out the requested changes through step 6. Keep unrelated work intact.
+
+Read the repository's guidance and check what it owns and retains. Inspect the affected area and a sibling that already works well. Exclude vendored code, generated output and migrations from layout changes.
+
+Read [structure principles](references/structure-principles.md) before judging a layout. For guidance work, read [guidance files](references/guidance-files.md). For cleanup, read [clearing clutter](references/clearing-clutter.md) before selecting candidates.
+
+## 2. Diagnose and prioritize
+
+Trace common tasks. Where would a newcomer look first? Can they find the matching tests, choose a helper and place a new sibling? Apply the same questions to the proposed layout.
+
+Use paths and measurements to support findings. Look for scattered features, mixed concerns, duplicate helpers, misleading names and dependencies that cross ownership boundaries. Leave a long, coherent file alone.
+
+Rank changes by how often they help, what could break and how much work they disrupt. Check consumers before proposing a move, including public imports, string references, package contents, CI filters, test discovery, directory-specific settings and ownership rules. Check whether paths determine logger or metric names, serialized type names or plugin IDs. Stop if the benefit is marginal.
+
+## 3. Establish a baseline
+
+Match checks to what could change. For guidance-only edits, compare instructions before and after, verify links and documented commands, and run applicable documentation checks. Skip code and runtime checks unless the change affects executable behavior or the repository requires them.
+
+Run the relevant checks on unchanged code. Record existing failures and flaky tests. If they prevent a trustworthy comparison, defer the affected change and continue independent work.
+
+Add focused tests for missing coverage through public behavior, separately from the move. Confirm they pass on the original implementation. **Refresh the baseline after adding tests** so it includes them. Capture test identities, results and skips per affected job, plus the public behavior consumers rely on.
+
+For location-dependent behavior, run the affected path before and after the move. A module can compile and export the same API while losing its template, fixture or plugin. If you cannot exercise that behavior, defer the risky move and explain the gap.
+
+## 4. Execute one structural change
+
+Keep one concern per commit and make sure each commit passes its applicable checks. Separate moves from behavior changes. Limit splits to necessary imports, visibility and wiring. Update affected configuration, links and guidance alongside the move.
+
+- Preserve public paths unless the owner explicitly approves a breaking change. Document any approved migration.
+- Check callers and dynamic references before removing code. For clutter, preserve retained records, confirm the deletion list with the owner and rescue needed content before deleting.
+- Report unrelated defects separately. Fix one only if authorized or necessary to unblock the requested work. Isolate the fix, show a regression test failing then passing, and refresh the baseline.
+
+## 5. Verify and review
+
+Compare against step 3 using the repository's tools. Apply only the checks relevant to the change.
+
+- For code moves, use a file or block diff to verify identical content. For splits, account for every difference beyond the intended imports, visibility and wiring.
+- Map renamed or moved test IDs one-to-one from old to new. Compare collected, executed and skipped tests per job. Check assertions and skip conditions. Investigate missing or duplicate cases even when totals match.
+- Review the diff for unintended edits. Repeat the runtime checks and compare public behavior, including initialization order, resource lookup and downstream use where relevant.
+- Run the applicable full checks and authorized integration or live tests. Diagnose failures before retrying. If a suite is unavailable, exercise the closest safe local path and report what remains unverified and why.
+- Use an independent reviewer when available and authorized. Provide the diff and rules without your conclusions. Otherwise review the diff yourself and label it a self-review. Check for behavior changes, weakened tests and stale references. Recheck confirmed fixes.
+
+## 6. Report and decide whether to continue
+
+Summarize what became easier to find, what ran and passed, what failed or remains unverified, and what you deliberately left alone. Identify the revision checked when available.
+
+Repeat steps 3–5 only for remaining work in scope that is worth its cost. Stop when further moves would add churn without a clear benefit.
+
+Publish only when authorized. Follow repository rules, merge only with explicit owner approval, and verify the merged result when applicable.

@@ -46,6 +46,7 @@ The agent loads these on its own while it works.
 | [plan-issue](skills/plan-issue/SKILL.md) | Turns an issue or ticket into an implementation plan: it finds the root cause, researches options, reviews its own draft, discusses it with you, and publishes the final plan where the issue lives. It never writes code. | When you ask to plan an issue, a ticket, or a task you describe. |
 | [pr-review](skills/pr-review/SKILL.md) | A full review of an open pull request from six angles. Findings are verified, then posted as one GitHub review. With `--fix` it also fixes them and re-reviews for up to three rounds. | Only when you ask for it. |
 | [address-review](skills/address-review/SKILL.md) | Handles review feedback you received. It checks each claim against the code, rejects the wrong ones with evidence, fixes the confirmed ones at the root cause, and answers the threads. | When you give it review comments or a reviewed pull request. |
+| [improve-repo-structure](skills/improve-repo-structure/SKILL.md) | Audits a repository’s layout, plans changes or reorganizes files while checking that behavior stays the same. | When you ask to reorganize source or tests, simplify guidance or clear out stale files. |
 | [code-cleanup](skills/code-cleanup/SKILL.md) | A cleanup pass that leaves changed code plainer: it removes leftovers, reuses what already exists, cuts needless indirection and redundant work, and keeps logic where it belongs. It applies the core conventions to code that is already written, checks each edit against a list of what counts as behavior, and hunts no bugs. | When you ask to simplify or clean up code. The two review skills run it when they fix code. |
 | [stacked-prs](skills/stacked-prs/SKILL.md) | GitHub's stacked pull requests with the `gh stack` CLI: when to stack, how to do it safely, what needs your approval. | On its own, when git or PR work looks like a stack, or when you mention stacked PRs. |
 
@@ -86,7 +87,7 @@ flowchart LR
 | `pr-review` | `address-review`, `code-cleanup`, `code-conventions`, `test-conventions` |
 | `address-review` | `code-cleanup`, `code-conventions`, `test-conventions` |
 | `plan-issue` | `code-conventions`, `test-conventions` |
-| `code-conventions`, `test-conventions`, `relational-db-guidelines`, `code-cleanup`, `stacked-prs` | Nothing. They work alone. |
+| `code-conventions`, `test-conventions`, `relational-db-guidelines`, `code-cleanup`, `improve-repo-structure`, `stacked-prs` | Nothing. They work alone. |
 
 ## Requirements
 
