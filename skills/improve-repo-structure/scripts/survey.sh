@@ -36,7 +36,7 @@ done | xargs -0 wc -l | awk '
         }
         if ($0 in touches) print touches[$0], "Churn", $0
         name = tolower($0)
-        is_test = (name ~ /(^|\/)(__tests__|tests?|specs?|e2e)\/|(^|\/)test_|[._](test|spec)s?\./ || $0 ~ /(Test|Spec)s?\./)
+        is_test = (name ~ /(^|\/)(__tests__|tests?|specs?|e2e)\/|(^|\/)test_|(^|[\/._])(test|spec)s?\./ || $0 ~ /(Test|Spec)s?\./)
         print lines, (is_test ? "Tests" : "Source"), $0
         if (name ~ /(^|\/)(utils?|helpers?|common|misc)(\/|\.)/) print lines, "Helpers", $0
         if (!sub(/\/[^\/]+$/, "")) $0 = "."
