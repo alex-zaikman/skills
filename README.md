@@ -1,7 +1,7 @@
 # skills
 
 **Reusable skills for AI coding agents: coding, test, and database
-conventions, issue planning, pull request review, and cleanup.**
+conventions, issue planning, pull request review, repository structure, and cleanup.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-blueviolet.svg)](https://agentskills.io/specification)
@@ -46,6 +46,7 @@ The agent loads these on its own while it works.
 | [plan-issue](skills/plan-issue/SKILL.md) | Turns an issue or ticket into an implementation plan: it finds the root cause, researches options, reviews its own draft, discusses it with you, and publishes the final plan where the issue lives. It never writes code. | When you ask to plan an issue, a ticket, or a task you describe. |
 | [pr-review](skills/pr-review/SKILL.md) | A full review of an open pull request from six angles. Findings are verified, then posted as one GitHub review. With `--fix` it also fixes them and re-reviews for up to three rounds. | Only when you ask for it. |
 | [address-review](skills/address-review/SKILL.md) | Handles review feedback you received. It checks each claim against the code, rejects the wrong ones with evidence, fixes the confirmed ones at the root cause, and answers the threads. | When you give it review comments or a reviewed pull request. |
+| [improve-repo-structure](skills/improve-repo-structure/SKILL.md) | Audits a repository’s layout, plans changes or reorganizes files while checking that behavior stays the same. | When you ask to reorganize source or tests, simplify guidance or clear out stale files. |
 | [code-cleanup](skills/code-cleanup/SKILL.md) | A cleanup pass that leaves changed code plainer: it removes leftovers, reuses what already exists, cuts needless indirection and redundant work, and keeps logic where it belongs. It applies the core conventions to code that is already written, checks each edit against a list of what counts as behavior, and hunts no bugs. | When you ask to simplify or clean up code. The two review skills run it when they fix code. |
 | [stacked-prs](skills/stacked-prs/SKILL.md) | GitHub's stacked pull requests with the `gh stack` CLI: when to stack, how to do it safely, what needs your approval. | On its own, when git or PR work looks like a stack, or when you mention stacked PRs. |
 
@@ -77,6 +78,12 @@ flowchart LR
   pass themselves.
 - `relational-db-guidelines` is a rule book for database work that no other
   skill depends on.
+- `improve-repo-structure` works independently. Use it for repository layout
+  and navigation. Its survey highlights large files, Markdown guides and
+  frequently edited code. The audit lists failed checks by severity, then
+  unchecked items and passes. Each failure includes evidence and a suggested
+  fix. The first recommendation includes a way to verify it.
+  Use `code-cleanup` to simplify changed code.
 - `stacked-prs` is independent of the others.
 
 ### What to install together
@@ -86,7 +93,7 @@ flowchart LR
 | `pr-review` | `address-review`, `code-cleanup`, `code-conventions`, `test-conventions` |
 | `address-review` | `code-cleanup`, `code-conventions`, `test-conventions` |
 | `plan-issue` | `code-conventions`, `test-conventions` |
-| `code-conventions`, `test-conventions`, `relational-db-guidelines`, `code-cleanup`, `stacked-prs` | Nothing. They work alone. |
+| `code-conventions`, `test-conventions`, `relational-db-guidelines`, `code-cleanup`, `improve-repo-structure`, `stacked-prs` | Nothing. They work alone. |
 
 ## Requirements
 
@@ -95,6 +102,7 @@ flowchart LR
 | `pr-review`, `address-review` | `git` and the [GitHub CLI](https://cli.github.com) (`gh`), signed in, in a repository hosted on GitHub. |
 | `stacked-prs` | The same, plus the `gh stack` extension. The skill checks for it and asks before installing it. |
 | `plan-issue` | `git` only. |
+| `improve-repo-structure` | The optional [survey script](skills/improve-repo-structure/scripts/survey.sh) uses Bash, Git, `xargs`, `wc`, `awk` and `sort`. The agent can survey manually. |
 | `code-conventions`, `test-conventions`, `relational-db-guidelines` | Nothing. |
 
 Issues and tickets come from GitHub Issues by default. Name another tracker
@@ -170,6 +178,8 @@ This example enables `explain-visually` for explanations and comparisons.
 | A review, then the findings fixed | "Use pr-review on PR 123 with --fix" |
 | Feedback on your pull request handled | "Address the review on my PR" |
 | Pasted review comments checked and fixed | "Here is a review, assess and fix it", followed by the comments |
+| A read-only layout audit | "Use improve-repo-structure to audit the code, tests and Markdown. Show what passed, what failed and what to fix first." |
+| A restructuring plan | "Plan how to reorganize our tests without changing any files." |
 | Changed code cleaned up, behavior unchanged | "Clean up this branch" |
 | A large change split into a stack | "Split this branch into stacked PRs" |
 
@@ -192,6 +202,7 @@ skills/
   <skill-name>/
     SKILL.md        # the skill: its description and instructions
     references/     # docs the skill links to, read only when needed
+    scripts/        # optional tools a skill can run, such as survey.sh
 shared/             # one copy of each doc that several skills use
 .claude/skills      # link to skills/, so Claude Code finds them in a checkout
 .agents/skills      # link to skills/, so Codex finds them in a checkout
