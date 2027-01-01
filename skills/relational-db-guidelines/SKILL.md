@@ -10,7 +10,10 @@ Decide which kind of project this is before applying anything:
 - **Deployed service** (runs in a container/server against an external DB): every section applies.
 - **Library, CLI, local tool, or embedded store** (e.g. a SQLite file the code owns): only Simplicity, Schema, Queries, Indexes, and Transactions apply. Skip Connections, Dialect, and Trace context; SQLite and engine-specific SQL are fine.
 
-Then read the reference file for the project's language: `references/python.md`, `references/typescript.md`, or `references/rust.md`. Read `references/examples.md` when modelling attributes, paginating, or adding a composite index.
+Then read the guide for the project's language — [Python](references/python.md),
+[TypeScript](references/typescript.md), or [Rust](references/rust.md).
+Read the [examples](references/examples.md) when modelling attributes,
+paginating, or adding a composite index.
 
 ## Precedence
 1. Explicit user instruction.
