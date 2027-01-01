@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2172" height="724" viewBox="0 0 2172 724" role="img" aria-labelledby="title">
+  <title id="title">skills — a crane lowers the final s into place at a steelworks</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      #hoist { animation: lower 3.8s ease-in-out forwards }
+      #load { transform-origin: 1690px 174px; animation: swing 3.8s ease-in-out forwards }
+    }
+    @keyframes lower {
+      0%, 12% { transform: translateY(-65px) }
+      86%, 100% { transform: translateY(0) }
+    }
+    @keyframes swing {
+      0% { transform: rotate(5deg) }
+      24% { transform: rotate(-3.7deg) }
+      47% { transform: rotate(2.2deg) }
+      67% { transform: rotate(-0.9deg) }
+      86%, 100% { transform: rotate(0deg) }
+    }
+  </style>
+  <defs>
+    <clipPath id="above-beam"><rect width="2172" height="621"/></clipPath>
+    <path id="s" d="M254 105H151V91Q151 69 131 69Q110 69 110 88Q110 103 133 111L191 131Q257 152 257 218V232Q257 321 128 321Q0 321 0 231V212H106V225Q106 248 128 248Q147 248 147 228Q147 213 127 206L67 184Q2 162 2 101V91Q2 0 131 0Q254 0 254 90Z"/>
+    <g id="letter">
+      <path fill="#47413d" d="M203 12L271 60Q307 85 307 128V143H183L273 193Q310 219 310 268Q310 358 184 358Q122 358 74 320L23 292L64 251L40 178L126 51Z"/>
+      <use xlink:href="#s"/>
+    </g>
+  </defs>
+  <rect width="2172" height="724" fill="#1c1c1b"/>
+  <circle cx="147" cy="340" r="232" fill="#e25e28"/>
+  <path fill="#353330" d="M0 582H280L365 540V582L450 540V700H0ZM1810 582L1894 540V582L1978 540V582L2062 540V582H2172V700H1810Z"/>
+  <g fill="#4c4945">
+    <path d="M0 480L76 442V504L181 451V505L284 452V693H0ZM86 267H126V556H86ZM162 333H200V535H162Z"/>
+    <path d="M2028 0H2070V690H2028ZM2060 109H2172V150H2060ZM2060 397H2172V438H2060Z"/>
+    <path d="M2172 -6L2051 129L2195 273L2051 418L2195 562L2051 706" stroke="#4c4945" stroke-width="32" fill="none"/>
+    <path d="M0 684H2172V724H0ZM346 621H1887V652H346ZM369 650H411V690H369ZM1820 650H1863V690H1820Z"/>
+  </g>
+  <g fill="#dfdbd1" clip-path="url(#above-beam)">
+    <use xlink:href="#letter" x="432" y="300"/>
+    <path fill="#47413d" d="M836 219L891 259V413L1022 312L1077 351L987 480L1068 621H896L816 492ZM1166 219L1221 259V337H1109L1054 298ZM1166 313L1221 353V621H1166ZM1327 219L1382 259V621H1327ZM1491 219L1546 259V621H1491Z"/>
+    <path d="M726 219H837V414L903 312H1022L927 458L1022 621H895L837 515V621H726ZM1054 219H1167V298H1054ZM1054 313H1167V621H1054ZM1216 219H1328V621H1216ZM1379 219H1492V621H1379Z"/>
+    <g id="hoist" transform="translate(0 -55)">
+      <g id="load" transform="rotate(5 1690 174)">
+        <path d="M1576 355L1690 174L1804 355" fill="none" stroke="#bdb7ae" stroke-width="16" stroke-linejoin="round"/>
+        <use xlink:href="#letter" x="1562" y="300"/>
+      </g>
+      <path fill="#bdb7ae" d="M1666 -1H1676V60H1666ZM1704 -1H1714V60H1704Z"/>
+      <path fill="#e25e28" d="M1643 53H1737L1730 92H1704V113Q1731 127 1731 149A41 41 0 0 1 1649 149H1675A15 15 0 1 0 1690 134L1677 126V92H1650Z"/>
+    </g>
+  </g>
+</svg>

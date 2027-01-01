@@ -1,10 +1,10 @@
-# skills
+# <picture><source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: no-preference)" srcset="assets/skills-iron.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/skills-iron.png"><source media="(prefers-reduced-motion: no-preference)" srcset="assets/skills-rust.svg"><img alt="skills" src="assets/skills-rust.png"></picture>
 
 **Reusable skills for AI coding agents: coding, test, and database
 conventions, issue planning, pull request review, repository structure, and cleanup.**
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-blueviolet.svg)](https://agentskills.io/specification)
+[![License: MIT](https://img.shields.io/badge/license-MIT-a33d25.svg?style=flat-square)](LICENSE)
+[![Format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-a33d25.svg?style=flat-square)](https://agentskills.io/specification)
 
 A skill is a folder of instructions that an agent reads when a task calls for
 it: how to write code and tests in this style, how to review a pull request,
