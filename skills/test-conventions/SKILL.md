@@ -8,9 +8,8 @@ description: Test conventions and coverage assessment, with language flavors for
 These are defaults. The repository's own instructions, test configuration, and
 established style take precedence wherever they differ.
 
-The `code-conventions` skill still applies to test code: single source of
-truth, intent-named helpers, and no mixed-concern files. This skill is the
-extra bar for tests.
+Keep one source of truth, name helpers by intent, and keep each file focused.
+When installed, apply `code-conventions` to test code too.
 
 Read the reference for the language being tested, in addition to this file:
 
