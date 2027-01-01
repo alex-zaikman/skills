@@ -15,6 +15,9 @@ format, so they work in Claude Code, Codex, and any other agent that supports
 it. They are written for any project: where a repository has its own rules,
 those rules win.
 
+The [installer](https://github.com/vercel-labs/skills) requires Node.js 22.20 or later.
+You can also [install by hand](#by-hand).
+
 ```bash
 npx skills add alex-zaikman/skills
 ```
@@ -93,7 +96,8 @@ The agent loads these on its own while it works.
 | `pr-review` | `address-review`, `code-cleanup`, `code-conventions`, `test-conventions` |
 | `address-review` | `code-cleanup`, `code-conventions`, `test-conventions` |
 | `plan-issue` | `code-conventions`, `test-conventions` |
-| `code-conventions`, `test-conventions`, `relational-db-guidelines`, `code-cleanup`, `improve-repo-structure`, `stacked-prs` | Nothing. They work alone. |
+| `code-conventions`, `test-conventions` | Either works alone. Install both to apply the coding rules to tests too. |
+| `relational-db-guidelines`, `code-cleanup`, `explain-visually`, `improve-repo-structure`, `stacked-prs` | Nothing. They work alone. |
 
 ## Requirements
 
@@ -101,9 +105,9 @@ The agent loads these on its own while it works.
 |---|---|
 | `pr-review`, `address-review` | `git` and the [GitHub CLI](https://cli.github.com) (`gh`), signed in, in a repository hosted on GitHub. |
 | `stacked-prs` | The same, plus the `gh stack` extension. The skill checks for it and asks before installing it. |
-| `plan-issue` | `git` only. |
+| `plan-issue` | `git` and access to the repository's `origin`. For GitHub Issues, sign in with `gh`. |
 | `improve-repo-structure` | The optional [survey script](skills/improve-repo-structure/scripts/survey.sh) uses Bash, Git, `awk` and `sort`. The agent can survey manually. |
-| `code-conventions`, `test-conventions`, `relational-db-guidelines` | Nothing. |
+| `code-conventions`, `test-conventions`, `relational-db-guidelines`, `code-cleanup`, `explain-visually` | No additional tools. |
 
 Issues and tickets come from GitHub Issues by default. Name another tracker
 and the skills use the tool your agent has for it. With no tracker,
@@ -129,12 +133,14 @@ npx skills add alex-zaikman/skills --skill stacked-prs  # one skill
 
 ### By hand
 
-Copy a skill folder into your agent's skills folder: `.claude/skills/` for
-Claude Code, `.agents/skills/` for Codex. Use `cp -RL`, because some files in
-a skill are links to a shared copy:
+From this checkout, set `PROJECT` to your project's path. This example uses
+`.claude/skills` for Claude Code. For Codex, use `.agents/skills` instead.
+`cp -RL` copies shared files instead of leaving links back to this checkout.
 
 ```bash
-cp -RL skills/pr-review <your-project>/.claude/skills/
+dest="${PROJECT:?Set PROJECT to your project path}/.claude/skills"
+mkdir -p "$dest"
+cp -RL skills/code-cleanup "$dest/"
 ```
 
 ## Update
@@ -203,7 +209,7 @@ skills/
     SKILL.md        # the skill: its description and instructions
     references/     # docs the skill links to, read only when needed
     scripts/        # optional tools a skill can run, such as survey.sh
-tests/              # repository checks such as `bash tests/survey.sh`
+tests/              # run `bash tests/survey.sh` and `bash tests/skills.sh`
 shared/             # one copy of each doc that several skills use
 .claude/skills      # link to skills/, so Claude Code finds them in a checkout
 .agents/skills      # link to skills/, so Codex finds them in a checkout
