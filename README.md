@@ -30,6 +30,11 @@ next. They grew with me, and I still improve them. I hope they help you too.
 
 ### Rule books
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/manuals-iron.svg">
+  <img src="assets/manuals-rust.svg" alt="Three workshop manuals for code, tests, and databases.">
+</picture>
+
 The agent loads these on its own while it works.
 
 | Skill | What it covers |
@@ -52,14 +57,10 @@ The agent loads these on its own while it works.
 
 ### How they fit together
 
-```mermaid
-flowchart LR
-    plan["plan-issue"] -- "plan" --> build(["you or an agent<br>write the code"])
-    build -- "pull request" --> review["pr-review"]
-    review -- "findings" --> address["address-review"]
-    review -. "with --fix" .-> cleanup["code-cleanup"]
-    address -. "on its fixes" .-> cleanup
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/workflow-iron.svg">
+  <img src="assets/workflow-rust.svg" alt="You or an agent implement the plan from plan-issue and open a pull request. pr-review sends findings to address-review. With --fix, pr-review runs code-cleanup before review. address-review runs it on its fixes.">
+</picture>
 
 - `code-conventions` and `test-conventions` are the rule books the agent
   follows while writing code, and the two review skills use them as review
