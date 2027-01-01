@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 600" width="1080" height="600" role="img" aria-labelledby="title desc">
+  <title id="title">From an issue plan to a reviewed change</title>
+  <desc id="desc">You or an agent implement the plan from plan-issue and open a pull request. pr-review passes findings to address-review. With --fix, pr-review runs code-cleanup on the change before review. address-review runs it on its fixes.</desc>
+  <style>
+    text { fill: #dfdbd1; font: 800 39px Arial, Helvetica, sans-serif; letter-spacing: -1px; text-anchor: middle }
+    .link { fill: #ffb05c; font-size: 31px; font-weight: 700 }
+    .work { fill: #281d19 }
+    .plate { fill: #dfdbd1 }
+    .hot { fill: #ffb05c }
+    .rail { fill: #4c4945 }
+    .rim { stroke: #281d19; stroke-width: 7; stroke-linejoin: round }
+  </style>
+  <defs>
+    <pattern id="rollers" width="36" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="18" cy="16" r="9" fill="#bdb7ae"/>
+      <circle cx="18" cy="16" r="4" fill="#4c4945"/>
+    </pattern>
+    <g id="belt">
+      <rect class="rail" width="1080" height="32" rx="16"/>
+      <rect width="1080" height="32" fill="url(#rollers)"/>
+    </g>
+    <path id="arrow" class="hot" d="M-70-4H44V-16L72 0L44 16V4H-70Z"/>
+    <g id="beam">
+      <path class="plate" d="M-85-14H85V0H-85ZM-75-34H75V-14H-75ZM-85-48H85V-34H-85Z"/>
+      <path stroke="#281d19" stroke-width="5" d="M-75-34H75M-75-14H75"/>
+    </g>
+    <path id="spark" d="M0-27Q4-4 22 0Q4 4 0 27Q-4 4-22 0Q-4-4 0-27Z"/>
+  </defs>
+
+  <rect fill="#1c1c1b" width="1080" height="600"/>
+  <circle fill="#e25e28" cx="90" cy="439" r="126"/>
+  <path fill="#353330" d="M0 512H168L246 463V504L312 464V504L378 464V600H0Z"/>
+  <path class="rail" d="M0 484L76 442V484L152 442V484L228 442V600H0ZM33 377H57V496H33ZM77 402H98V496H77Z"/>
+  <path class="rail" d="M0 581H1080V600H0Z"/>
+
+  <!-- Plan, build, and inspect the change. -->
+  <g transform="translate(164 160)">
+    <path class="plate" d="M-78-3L-53-119H93L68-3Z"/>
+    <path class="hot" d="M-51-124H86A24 24 0 0 1 86-76H-51Z"/>
+    <circle class="work" cx="-51" cy="-100" r="24"/>
+    <circle class="hot" cx="-51" cy="-100" r="12"/>
+    <path class="work" d="M-33-67H29V-59H5V-42H29V-34H-33V-42H-9V-59H-33Z"/>
+    <path stroke="#281d19" stroke-width="6" d="M47-64H74M44-51H68M41-38H57"/>
+    <path class="hot" d="M-77-26H56A13 13 0 0 1 56 0H-77Z"/>
+    <circle cx="-77" cy="-13" r="13" class="work"/>
+    <circle cx="-77" cy="-13" r="6" class="hot"/>
+  </g>
+  <g transform="translate(540 160)">
+    <path class="plate" d="M-98 0V-18H-87V-33H-31V-18H-18V0Z"/>
+    <path class="hot rim" d="M-82-30L-105-105L-71-115L-42-30Z"/>
+    <path class="hot rim" d="M-89-127L22-139L26-105L-84-86Z"/>
+    <circle class="plate rim" cx="-87" cy="-105" r="22"/>
+    <circle class="work" cx="-87" cy="-105" r="9"/>
+    <path class="plate rim" d="M11-116L28-123L55-84L38-75Z"/>
+    <circle class="plate rim" cx="20" cy="-121" r="18"/>
+    <path stroke="#dfdbd1" stroke-width="8" d="M47-80L59-62"/>
+    <path class="plate" d="M0-39H101V0H0Z"/>
+    <path fill="none" stroke="#281d19" stroke-width="6" d="M34-30L21-20L34-10M67-30L80-20L67-10M56-33L46-7"/>
+    <path stroke="#ffb05c" stroke-width="6" d="M76-60L91-78M84-48L104-54M48-54L27-64"/>
+  </g>
+  <g transform="translate(906 160)">
+    <use xlink:href="#beam"/>
+    <path stroke="#281d19" stroke-width="27" d="M19-61L78-9"/>
+    <path stroke="#ffb05c" stroke-width="15" d="M31-50L78-9"/>
+    <circle cx="-19" cy="-89" r="55" class="hot rim"/>
+    <circle cx="-19" cy="-89" r="40" class="work"/>
+    <path stroke="#dfdbd1" fill="none" stroke-width="11" d="M-42-90L-25-73L5-106"/>
+  </g>
+  <use xlink:href="#belt" y="160"/>
+  <text x="164" y="235">plan-issue</text>
+  <text x="540" y="235">Write code</text>
+  <text x="906" y="235">pr-review</text>
+  <text class="link" x="348" y="80">plan</text>
+  <use xlink:href="#arrow" x="348" y="109"/>
+  <text class="link" x="724" y="80">pull request</text>
+  <use xlink:href="#arrow" x="724" y="109"/>
+
+  <!-- Review can call cleanup directly or hand findings to address-review. -->
+  <path fill="none" stroke="#ffb05c" stroke-width="8" d="M853 253V299H540V325M906 253V325"/>
+  <path class="hot" d="M524 322H556L540 349ZM890 322H922L906 349Z"/>
+  <text class="link" x="697" y="282">with <tspan font-family="Menlo, Consolas, monospace" letter-spacing="0">--fix</tspan></text>
+  <text class="link" x="987" y="300">findings</text>
+
+  <g transform="translate(540 490)">
+    <use xlink:href="#beam"/>
+    <g transform="translate(-47 -58) rotate(28)">
+      <path class="plate" d="M-10-65Q0-76 10-65V-23H-10Z"/>
+      <path class="hot rim" d="M-40-32H40L45-4H-45Z"/>
+      <path class="work" d="M-45-5H45L51 20H-51Z"/>
+      <path stroke="#dfdbd1" stroke-width="4" d="M-28 6L-32 20M-7 5L-8 20M15 6L17 20M34 5L37 20"/>
+    </g>
+    <use xlink:href="#spark" class="hot" x="42" y="-85"/>
+    <use xlink:href="#spark" class="plate" transform="translate(75 -113) scale(.55)"/>
+  </g>
+  <g transform="translate(906 490)">
+    <g transform="translate(-24 -61)">
+      <circle class="plate" r="50"/>
+      <path id="teeth" class="plate" d="M-11-61H11L15-42H-15ZM-11 61H11L15 42H-15Z"/>
+      <use xlink:href="#teeth" transform="rotate(45)"/>
+      <use xlink:href="#teeth" transform="rotate(90)"/>
+      <use xlink:href="#teeth" transform="rotate(135)"/>
+      <circle class="work" r="30"/>
+      <circle class="plate" r="16"/>
+    </g>
+    <path class="hot rim" d="M-17-21L28-84Q23-125 64-130L52-102L73-91L91-115Q106-79 61-66L10-2Q-8 14-17-21Z"/>
+  </g>
+  <text class="link" x="724" y="416">on its fixes</text>
+  <use xlink:href="#arrow" transform="translate(724 444) rotate(180)"/>
+  <use xlink:href="#belt" x="342" y="490"/>
+  <text x="540" y="565">code-cleanup</text>
+  <text x="906" y="565">address-review</text>
+</svg>

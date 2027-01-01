@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 314" width="1200" height="314" role="img" aria-labelledby="title">
+  <title id="title">Three workshop manuals for code, tests, and databases</title>
+  <style>
+    text { font: 900 49px "Arial Black", Arial, Helvetica, sans-serif; letter-spacing: -2px }
+  </style>
+  <defs>
+    <g id="book">
+      <path fill="#281d19" d="M4 10H228V243H4Q-12 243-12 227V28Q-12 10 4 10Z"/>
+      <path d="M6 214H224V237H6Q-7 237-7 225Q-7 214 6 214Z" fill="#ead7bb"/>
+      <path stroke="#be9675" stroke-width="3" d="M12 230H224"/>
+      <path d="M162 224H188V255L175 246L162 255Z" fill="#e25e28"/>
+      <path d="M3 0H228V218H3Q-12 218-12 232V15Q-12 0 3 0Z"/>
+      <path fill="#281d19" opacity=".25" d="M3 0H14V218H3Q-12 218-12 232V15Q-12 0 3 0Z"/>
+      <path fill="currentColor" d="M-12 25H14V33H-12ZM-12 40H14V48H-12ZM-12 179H14V187H-12ZM-12 194H14V202H-12Z"/>
+      <path stroke="currentColor" stroke-width="4" d="M30 82H211"/>
+    </g>
+  </defs>
+  <rect fill="#a33d25" width="1200" height="314"/>
+  <circle fill="#ffc672" cx="1139" cy="157" r="122"/>
+  <path fill="#732a1c" d="M0 195L76 155V195L152 155V195L228 155V195H940L1016 155V195L1092 155V195L1168 155V195H1200V314H0Z"/>
+  <g fill="#281d19">
+    <path d="M0 211L54 183V212L121 178V243H0ZM67 98H88V216H67ZM99 126H115V216H99ZM1068 236V200L1112 178V200L1156 178V200L1200 178V236Z"/>
+    <path d="M0 230H1200V314H0Z"/>
+  </g>
+  <path fill="#181310" opacity=".42" d="M126 276L184 226H382L447 276ZM445 276L502 226H700L766 276ZM763 276L820 226H1018L1084 276Z"/>
+  <g transform="translate(190 28) skewX(-9)" fill="#f3e7d7" color="#281d19">
+    <use xlink:href="#book"/>
+    <text x="30" y="64" fill="currentColor">code</text>
+    <path d="M88 118L53 148L88 178M153 118L188 148L153 178M134 105L107 191" fill="none" stroke="currentColor" stroke-width="16"/>
+  </g>
+  <g transform="translate(508 28) skewX(-9)" fill="#ffc672" color="#281d19">
+    <use xlink:href="#book"/>
+    <text x="30" y="64" fill="currentColor">tests</text>
+    <path fill="none" stroke="currentColor" stroke-width="12" d="M129 111H79V189H158V158"/>
+    <path fill="none" stroke="currentColor" stroke-width="15" d="M101 139L122 160L179 103"/>
+  </g>
+  <g transform="translate(826 28) skewX(-9)" fill="#281d19" color="#f3e7d7">
+    <use xlink:href="#book"/>
+    <text x="30" y="61" fill="currentColor" style="font-size:38px">database</text>
+    <g fill="currentColor">
+      <ellipse cx="120" cy="118" rx="49" ry="16"/>
+      <path id="disk" d="M71 130C85 146 155 146 169 130V148C155 168 85 168 71 148Z"/>
+      <use xlink:href="#disk" y="27"/>
+    </g>
+  </g>
+</svg>
